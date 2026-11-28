@@ -10,6 +10,10 @@
     rel="stylesheet"
    >
 
+<!-- deve-se usar <i> para utilizar os ícones -->
+   <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
@@ -20,7 +24,8 @@
 
     <link rel="stylesheet" href="detalhes_demanda.css">
 
-     <script src="detalhes_demanda.js" defer></script>
+    <script src="detalhes_javascript/detalhes_api.js" defer></script>
+    <script src="detalhes_javascript/detalhes_demanda.js" defer></script>
 
 </head>
 <body>
@@ -43,9 +48,9 @@
                 <div class="cards">
                     <div class="card_cabecalho">
                         <p class="card_titulo">ID da Demanda</p>
-                        <p class="card_detalhes card_detalhes_ativo">Aberta</p>
+                        <p class="card_detalhes card_detalhes_ativo" id="statusDemanda">Aberta</p>
                     </div>
-                    <div class="card_valor">#1</div>
+                    <div class="card_valor" id="idDemanda">#1</div>
                 </div>
 
 
@@ -54,7 +59,7 @@
                     <div class="card_cabecalho">
                         <p class="card_titulo">Status</p>
                     </div>
-                    <div class="card_valor">Em Andamento</div>
+                    <div class="card_valor" id="statusDetalheDemanda">Aberta</div>
                 </div>
 
 
@@ -64,7 +69,7 @@
                         <p class="card_titulo">Prioridade</p>
                         <p class="card_detalhes card_detalhes_prioridade">Alta</p>
                     </div>
-                    <div class="card_valor card_valor_prioridade">Alta</div>
+                    <div class="card_valor card_valor_prioridade" id="prioridadeDemanda">Alta</div>
                 </div>
 
 
@@ -74,7 +79,7 @@
                         <p class="card_titulo">Tipo de Demanda</p>
                     </div>
                     <div>
-                        <div class="card_valor">Tarefa</div>
+                        <div class="card_valor" id="tipoDemanda">Tarefa</div>
                     </div>
                 </div>
             </div>    
@@ -82,72 +87,135 @@
             <p class="link_editar">(link para editar demanda)</p>
         </section>
 
-        <div class="row row_gap">
-            <div class="col-12 col-md-8 d-flex">
-                <div class=" rounded p-3 w-100 caixa_desc_info"> 
-    
-                    <h3>DESCRIÇÃO</h3>
-                        <p>"Descrição da demanda selecionada"</p>                  
+<!-- ======= DESCRIÇÃO / INFORMAÇÕES ======= -->
+
+        <div class="caixa_geral_descricao_info row g-3">
+            <div class="col-12 col-md-8">                
+
+                <div class="caixa_descricao">
+
+                    <div class="cabecalho_descricao">
+
+                        <div class="icone_descricao">
+                            <i class="fa-solid fa-file-lines"></i>
+                        </div>
+
+                        <div>
+                            <h3>DESCRIÇÃO</h3>
+                            <p>Descrição da demanda selecionada</p>
+                        </div>
+                    </div>
+
+                    <div class="divisor_descricao"></div>
+
+                    <div class="conteudo_descricao">
+                        <p id="descricaoDemanda">
+                            aqui jás uma descrição da demanda selecionada.
+                        </p>
+                    </div>
                 </div>
+                
             </div>
 
-            <div class="col-12 col-md-4 d-flex ">
-                <div class=" rounded p-3 w-100 caixa_desc_info"> 
-                    
-                    <div>
+
+
+            <div class="col-12 col-md-4">
+            
+                <div class="caixa_informacoes">
+
+                    <div class="cabecalho_informacoes">
+
+                        <div class="icone_informacoes">
+                            <i class="fa-solid fa-circle-info"></i>
+                        </div>
+
                         <h3>INFORMAÇÕES</h3>
-                        <p><strong>TIPO:</strong></p>
-                        <ul>
-                            <li>Tarefa</li>
-                        </ul>
-                        <p><strong>PROJETO:</strong></p>
-                        <ul>
-                            <li>Tech Academy</li>
-                        </ul>
-                        <p><strong>RESPONSÁVEL:</strong></p>
-                        <ul>
-                            <li>João</li>
-                        </ul>
-                        <p><strong>PRAZO:</strong></p>
-                        <ul>
-                            <li>10/09/2026</li>
-                        </ul>
-                        <p><strong>CRIADA EM:</strong></p>
-                        <ul>
-                            <li>05/09/2026</li>
-                        </ul>
-                        <p><strong>ÚLTIMA ATUALIZÇÃO:</strong></p>
-                        <ul>
-                            <li>06/09/2026</li>
-                        </ul>
+
                     </div>
-                    
+
+                    <div class="divisor_informacoes"></div>
+
+                    <div class="lista_informacoes">
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-tag"></i>
+                            <p>Tipo</p>
+                            <strong id="tipoDemandaInfo">Tarefa</strong>
+                        </div>
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-briefcase"></i>
+                            <p>Projeto</p>
+                            <strong id="projetoDemanda">Tech Academy</strong>
+                        </div>
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-user"></i>
+                            <p>Responsável</p>
+                            <strong id="responsavelDemanda">João</strong>
+                        </div>
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-calendar-check"></i>
+                            <p>Prazo</p>
+                            <strong id="prazoDemanda">10/09/2026</strong>
+                        </div>
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-calendar"></i>
+                            <p>Criada em</p>
+                            <strong id="dataCriacaoDemanda">05/09/2026</strong>
+                        </div>
+
+                        <div class="informacao_item">
+                            <i class="fa-solid fa-rotate"></i>
+                            <p>Última atualização</p>
+                            <strong id="dataAtualizacaoDemanda">06/09/2026</strong>
+                        </div>
+                    </div>
                 </div>
             </div>
         </div>
 
-        <section class="historico_box">
-            <div class="historico_alteracoes">
-                <h3>HISTÓRICO DE ALTERAÇÕES</h3>
-                <p>
-                    João alterou o status de Aberta para Em andamento.<br>06/09/2026 às 14:30
-                </p>
-                <p>
-                    Maria alterou a prioridade de Média para Alta.<br>06/09/2026 às 10:15
-                </p>
-                <p>
-                    João criou a demanda.<br>05/09/2026 às 09:00
-                </p>
+<!-- ======= HISTÓRICO DE ALTERAÇÕES ======= -->
+
+        <section class="historico">
+            
+            <div class="historico_cabecalho">
+
+                <div class="icone_historico">
+                    <i class="fa-solid fa-clock-rotate-left"></i>
+                </div>
+
+                <h3 class="historico_titulo">HISTÓRICO DE ALTERAÇÕES</h3>
             </div>
+            
+            <div class="divisor_historico"></div>
+
+            <ol class="historico_lista" id="listaHistorico">
+            </ol>
         </section>
 
+<!-- ======= COMENTÁRIOS ======= -->       
+
         <section class="comentarios">
-            <h3>COMENTÁRIOS</h3>
-            <div class="comentario">
+
+            <div class="comentarios_cabecalho">
+
+                <div class="icone_comentarios">
+                    <i class="fa-regular fa-comments"></i>
+                </div>
+                <h3 class="comentarios_titulo">COMENTÁRIOS</h3>
+            </div>
+
+            <!-- <div class="comentario">
                 <p><strong>João</strong></p>
                 <p>A tela de login já está sendo desenvolvida.</p>
                 <p>(Data do comentário)</p>
-            </div>
+            </div> -->
+
+            <div id="listaComentarios"></div>
+
             <form id="form_comentario" action="/comentarios" method="post" novalidate>
                 <div class="enviar_comentario">
                     <label for="comentario_id"></label>

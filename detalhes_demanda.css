@@ -28,6 +28,8 @@ main {
     gap: 20px;
 }
 
+/* ======= DETALHES DA DEMANDA ======= */
+
 h2 {
     display: flex;
     padding: 10px;
@@ -35,6 +37,9 @@ h2 {
     justify-content: flex-start;
     align-items: flex-end;
     font-size: 24px;
+    letter-spacing: 0.3px;
+    color: #F9FAFB;
+    font-weight: 700;
 }
 
 .detalhe_demanda {
@@ -74,7 +79,7 @@ h2 {
 }
 
 .card_titulo {
-    color: #D1D5DB;
+    color: #b8bfd4;
     font-size: 14px;
     font-weight: 500;
 }
@@ -127,32 +132,217 @@ h2 {
     transform: translateY(-5px); /* define o quanto a caixa irá se mexer em relação ao eixo Y */
 }
 
-/* ================================================== */
+/* ======= DESCRIÇÃO / INFORMAÇÕES ======= */
 
-.caixa_desc_info {
-    border: 1px solid #2d3b4e;
+.caixa_descricao {
     background-color: #1F2937;
-    border-radius: 8px;
-}
-
-.row_gap {
-    row-gap: 28px;
-}
-
-.historico_alteracoes {
-    display: flex;
-    flex-direction: column;
-    width: 100%;
-    margin: 25px;
-}
-
-/* Substituir box para padding, box não é necessário (padding no "historico_alteracoes")*/
-.historico_box {
-    display: flex;
     border: 1px solid #2d3b4e;
-    background-color: #1F2937;
-    border-radius: 8px;
+    border-radius: 10px;
+    padding: 20px;
+    height: 550px;
 }
+
+.cabecalho_descricao {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icone_descricao {
+    background-color: #5B21B6;
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 25px;
+    flex-shrink: 0;
+}
+
+.cabecalho_descricao h3 {
+    margin: 0;
+    font-size: 24px;
+    font-weight: 700;
+}
+
+.cabecalho_descricao p {
+    margin: 5px 0 0;
+    color: #b8bfd4;
+    font-size: 15px;
+}
+
+.divisor_descricao {
+    height: 2px;
+    background-color: #5B21B6;
+    margin: 20px 0;
+}
+
+.conteudo_descricao {
+    padding: 5px 10px;
+    color: #c5cbe0;
+    font-size: 16px;
+    line-height: 1.8;
+}
+
+.conteudo_descricao p {
+    margin: 0;
+    overflow-wrap: anywhere;
+}
+
+/* --- informações --- */
+
+.caixa_informacoes {
+    background-color: #1F2937;
+    border: 1px solid #2d3b4e;
+    border-radius: 10px;
+    padding: 20px;
+    height: 550px;
+}
+
+.cabecalho_informacoes {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.cabecalho_informacoes h3 {
+    margin: 0;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.icone_informacoes {
+    background-color: #5B21B6;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.divisor_informacoes {
+    height: 2px;
+    background-color: #5B21B6;
+    margin: 18px 0;
+}
+
+.informacao_item {
+    display: grid;
+    grid-template-columns: 38px minmax(0, 1fr);
+    gap: 5px 12px;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #2d3b4e;
+}
+
+/* O ultimo item de informação não vai ter divisão em baixo */
+.informacao_item:last-child {
+    border-bottom: none;
+}
+
+.informacao_item i {
+    background-color: #30265c;
+    color: #c4a5ff;
+    width: 38px;
+    height: 38px;
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    grid-row: span 2;
+}
+
+.informacao_item p {
+    color: #b8bfd4;
+    font-size: 14px;
+    margin: 0;
+}
+
+.informacao_item strong {
+    color: #F9FAFB;
+    font-size: 15px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+}
+
+/* ======= HISTÓRICO DE ALTERAÇÕES ======= */
+
+.historico {
+    background: #1F2937;
+    border: 1px solid #2d3b4e;
+    border-radius: 12px;
+    padding: 28px 36px;
+}
+
+.historico_titulo {
+    margin: 0;
+    letter-spacing: 0.3px;
+    color: #F9FAFB;
+    font-size: 22px;
+    font-weight: 700;
+}
+
+.historico_lista {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+
+.historico_item {
+    display: grid;
+    grid-template-columns: 140px 1fr;
+    gap: 24px;
+    padding: 16px 0;
+    border-bottom: 1px solid #2d3b4e;
+}
+
+.historico_item:last-child {
+    border-bottom: 0;
+}
+
+.historico_data time {
+    display: block;
+}
+
+.historico_texto {
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.5;
+    color: #F9FAFB;
+}
+
+.divisor_historico {
+    height: 2px;
+    background-color: #5B21B6;
+    margin: 18px 0;
+}
+
+.historico_cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.icone_historico {
+    background-color: #5B21B6;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+/* ======= COMENTÁRIOS ======= */
 
 .comentarios {
     display: flex;
@@ -161,6 +351,34 @@ h2 {
     border-radius: 8px;
     background-color: #1F2937;
     flex-direction: column;
+}
+
+.comentarios_cabecalho {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding-bottom: 18px;
+}
+
+.icone_comentarios {
+    background-color: #5B21B6;
+    color: white;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 21px;
+    flex-shrink: 0;
+}
+
+.comentarios_titulo {
+    margin: 0;
+    letter-spacing: 0.3px;
+    color: #F9FAFB;
+    font-size: 22px;
+    font-weight: 700;
 }
 
 .comentario {
