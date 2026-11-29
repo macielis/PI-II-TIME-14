@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<!-- Autor: Felipe Ferles Moratori — Dashboard, Reunião 3. -->
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Projeto Integrador</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="estilo.css">
+    <script src="dashboard.js" defer></script>
+</head>
+
+<body class="pagina-dashboard">
+    <div class="dashboard">
+
+        <aside class="menulateral">
+            <div class="logo">
+                <div class="marca">PI</div>
+
+                <div>
+                    <h2>Projeto Integrador</h2>
+                    <p>Acompanhamento de Demandas</p>
+                </div>
+            </div>
+
+            <nav class="menu">
+                <a href="dashboard.html" class="itemmenu ativo">Dashboard</a>
+                <a href="ListDemanda.html" class="itemmenu">Demandas</a>
+                <a href="responsaveis.html" class="itemmenu">Responsáveis</a>
+            </nav>
+
+            <div class="usuario">
+                <div class="avatar">UA</div>
+
+                <div class="infousuario">
+                    <strong>Usuário aqui</strong>
+                    <span>Nível de acesso aqui</span>
+                </div>
+            </div>
+        </aside>
+
+
+        <main class="conteudo">
+
+            <header class="cabecalho">
+                <div>
+                    <p class="boasvindas">Bem-vindo de volta</p>
+                    <h1>Dashboard</h1>
+                    <p class="descricao">
+                        Acompanhe as principais informações do sistema.
+                    </p>
+                </div>
+
+                <a href="cadastro-edicao-demanda.html" type="button" class="botaoprincipal" id="novademanda">+ Nova demanda</a>
+            </header>
+
+            <p id="mensagemdashboard" class="mensagemdashboard" role="status" tabindex="-1" hidden></p>
+
+
+            <section class="cartoes">
+
+                <div class="cartao">
+                    <div class="topocartao">
+                        <span class="nomecartao">Demandas</span>
+                        <span class="indicador">+12%</span>
+                    </div>
+
+                    <strong class="numerocartao">128</strong>
+                    <p>Total de demandas cadastradas</p>
+                </div>
+
+
+                <div class="cartao">
+                    <div class="topocartao">
+                        <span class="nomecartao">Responsáveis</span>
+                        <span class="indicador">+8%</span>
+                    </div>
+
+                    <strong class="numerocartao">76</strong>
+                    <p>Responsáveis cadastrados</p>
+                </div>
+
+
+                <div class="cartao">
+                    <div class="topocartao">
+                        <span class="nomecartao">Em andamento</span>
+                        <span class="pontostatus"></span>
+                    </div>
+
+                    <strong class="numerocartao">14</strong>
+                    <p>Demandas em andamento</p>
+                </div>
+
+
+                <div class="cartao">
+                    <div class="topocartao">
+                        <span class="nomecartao">Concluídas</span>
+                        <span class="indicador">+5%</span>
+                    </div>
+
+                    <strong class="numerocartao">103</strong>
+                    <p>Demandas finalizadas</p>
+                </div>
+
+            </section>
+
+
+            <section class="areaprincipal">
+
+                <div class="painel">
+
+                    <div class="cabecalhopainel">
+                        <div>
+                            <h2>Demandas recentes</h2>
+                            <p>Últimas demandas cadastradas no sistema</p>
+                        </div>
+
+                        <a href="ListDemanda.html" class="botaosecundario" id="vertodos">Ver todos</a>
+                    </div>
+
+
+                    <div class="tabelaresponsiva" id="demandasrecentes" tabindex="-1">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Demanda</th>
+                                    <th>Responsável</th>
+                                    <th>Data</th>
+                                    <th>Projeto</th>
+                                    <th>Status</th>
+                                </tr>
+                            </thead>
+
+                            <tbody>
+                                <tr>
+                                    <td>#0128</td>
+                                    <td>Mariana Silva</td>
+                                    <td>13/09/2026</td>
+                                    <td>Projeto Integrador II</td>
+                                    <td>
+                                        <span class="status concluido">Concluída</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#0127</td>
+                                    <td>Lucas Almeida</td>
+                                    <td>12/09/2026</td>
+                                    <td>Projeto Integrador II</td>
+                                    <td>
+                                        <span class="status andamento">Em andamento</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#0126</td>
+                                    <td>Ana Beatriz</td>
+                                    <td>12/09/2026</td>
+                                    <td>Projeto Integrador II</td>
+                                    <td>
+                                        <span class="status concluido">Concluída</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#0125</td>
+                                    <td>Gabriel Souza</td>
+                                    <td>11/09/2026</td>
+                                    <td>Projeto Integrador II</td>
+                                    <td>
+                                        <span class="status pendente">Aberta</span>
+                                    </td>
+                                </tr>
+
+                                <tr>
+                                    <td>#0124</td>
+                                    <td>Carolina Lima</td>
+                                    <td>10/09/2026</td>
+                                    <td>Projeto Integrador II</td>
+                                    <td>
+                                        <span class="status concluido">Concluída</span>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+
+                </div>
+
+
+                <div class="painel">
+
+                    <div class="cabecalhopainel">
+                        <div>
+                            <h2>Acesso rápido</h2>
+                            <p>Principais funções</p>
+                        </div>
+                    </div>
+
+                    <div class="acoes">
+                        <a href="#" class="acao" data-acao="indisponivel">
+                            <div>
+                                <strong>Cadastrar responsável</strong>
+                                <span>Adicionar um novo responsável</span>
+                            </div>
+
+                            <span class="seta">›</span>
+                        </a>
+
+                        <a href="cadastro-edicao-demanda.html" class="acao">
+                            <div>
+                                <strong>Nova demanda</strong>
+                                <span>Registrar uma nova demanda</span>
+                            </div>
+
+                            <span class="seta">›</span>
+                        </a>
+
+                        <a href="ListDemanda.html" class="acao" data-acao="consultar">
+                            <div>
+                                <strong>Consultar demandas</strong>
+                                <span>Visualizar demandas cadastradas</span>
+                            </div>
+
+                            <span class="seta">›</span>
+                        </a>
+                    </div>
+
+
+                    <div class="resumo">
+                        <p>Resumo do mês</p>
+
+                        <div class="linharesumo">
+                            <span>Demandas</span>
+                            <strong>34</strong>
+                        </div>
+
+                        <div class="linharesumo">
+                            <span>Concluídas</span>
+                            <strong>27</strong>
+                        </div>
+
+                        <div class="linharesumo">
+                            <span>Abertas</span>
+                            <strong>7</strong>
+                        </div>
+                    </div>
+
+                </div>
+
+            </section>
+
+        </main>
+    </div>
+</body>
+</html>

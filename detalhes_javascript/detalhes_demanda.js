@@ -1,3 +1,10 @@
+/* 
+  Arquivo: detalhes_demanda.js
+  Autor: Gabriel Hernandes batista
+  Descrição: validações e geração de objeto JSON para o backend
+  Esforço: 6h
+ */
+
 const formulario = document.querySelector("#form_comentario");
 const campoComentario = document.querySelector("#comentario_id");
 const erroComentario = document.querySelector("#erro_comentario");

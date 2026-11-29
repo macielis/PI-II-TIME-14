@@ -1,3 +1,10 @@
+/* 
+  Arquivo: detalhes_api.js
+  Autor: Gabriel Hernandes Batista
+  Descrição: integração com as rotas para a tela de detalhes
+  Esforço: 4H
+ */
+
 const API_BASE_URL = "http://localhost:3000";
 
 

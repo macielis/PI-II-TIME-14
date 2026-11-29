@@ -1,0 +1,183 @@
+<!--
+  ARQUIVO: responsaveis.html
+  AUTOR: RAMIRO ALEXANDER SEMPERTEGUI RODAS
+  DESCRIÇÃO: IMPLEMENTAÇÃO DA PÁGINA DE RESPONSÁVEIS/INTEGRANTES DO PROJETO
+  ESFORÇO: 2H
+-->
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Responsáveis - Projeto Integrador</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-lista">
+<div class="dashboard">
+  <aside class="menulateral">
+    <div class="logo">
+      <div class="marca">PI</div>
+
+      <div>
+        <h2>Projeto Integrador</h2>
+        <p>Acompanhamento de Demandas</p>
+      </div>
+    </div>
+
+    <nav class="menu">
+      <a href="dashboard.html" class="itemmenu">Dashboard</a>
+      <a href="ListDemanda.html" class="itemmenu">Demandas</a>
+      <a href="responsaveis.html" class="itemmenu ativo">Responsáveis</a>
+    </nav>
+
+    <div class="usuario">
+      <div class="avatar">UA</div>
+
+      <div class="infousuario">
+        <strong>Usuário aqui</strong>
+        <span>Nível de acesso aqui</span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="area-pagina">
+
+    <main>
+      <div class="cabecalho-pagina">
+        <div>
+          <h1>Responsáveis</h1>
+          <p>Gerencie os usuários cadastrados e seus níveis de acesso no sistema.</p>
+        </div>
+        <div class="acoes-topo">
+          <button class="btn btn-primario">+ Novo Responsável</button>
+        </div>
+      </div>
+
+      <!-- Seção: Administradores -->
+      <section class="bloco-tabela" style="margin-bottom: 24px;">
+        <div class="cabecalho-bloco">
+          <h2>Administradores (1)</h2>
+        </div>
+
+        <div class="tabela-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Cargo / Função</th>
+                <th>Demandas Ativas</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="id-demanda">#U01</td>
+                <td>
+                  <div class="responsavel">
+                    <div class="avatar">RA</div>
+                    <div class="titulo-demanda">
+                      Ramiro Alexander
+                      <span>ramiro.alexander@projeto.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="prioridade prioridade-media">Administrador</span></td>
+                <td>3 demandas</td>
+                <td><span class="badge badge-concluida">Ativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn btn-secundario btn-pequeno">Ver</button>
+                    <button class="btn btn-primario btn-pequeno">Editar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Seção: Desenvolvedores -->
+      <section class="bloco-tabela">
+        <div class="cabecalho-bloco">
+          <h2>Desenvolvedores (2)</h2>
+        </div>
+
+        <div class="tabela-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Usuário</th>
+                <th>Cargo / Função</th>
+                <th>Demandas Ativas</th>
+                <th>Status</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="id-demanda">#U02</td>
+                <td>
+                  <div class="responsavel">
+                    <div class="avatar">GL</div>
+                    <div class="titulo-demanda">
+                      Gabriel Lara
+                      <span>gabriel.lara@projeto.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="prioridade prioridade-baixa">Desenvolvedor</span></td>
+                <td>1 demanda</td>
+                <td><span class="badge badge-concluida">Ativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn btn-secundario btn-pequeno">Ver</button>
+                    <button class="btn btn-primario btn-pequeno">Editar</button>
+                  </div>
+                </td>
+              </tr>
+              <tr>
+                <td class="id-demanda">#U03</td>
+                <td>
+                  <div class="responsavel">
+                    <div class="avatar">GH</div>
+                    <div class="titulo-demanda">
+                      Gabriel Hernandes
+                      <span>gabriel.hernandes@projeto.com</span>
+                    </div>
+                  </div>
+                </td>
+                <td><span class="prioridade prioridade-baixa">Desenvolvedor</span></td>
+                <td>1 demanda</td>
+                <td><span class="badge badge-concluida">Ativo</span></td>
+                <td>
+                  <div class="acoes-tabela">
+                    <button class="btn btn-secundario btn-pequeno">Ver</button>
+                    <button class="btn btn-primario btn-pequeno">Editar</button>
+                  </div>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="rodape-tabela">
+          <span>Exibindo 3 de 3 responsáveis</span>
+          <div class="paginacao">
+            <button class="ativo">1</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+</div>
+
+<script src="validacoes.js"></script>
+</body>
+</html>
