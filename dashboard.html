@@ -10,11 +10,11 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="estilo.css">
     <script src="dashboard.js" defer></script>
 </head>
 
-<body>
+<body class="pagina-dashboard">
     <div class="dashboard">
 
         <aside class="menulateral">
@@ -28,19 +28,17 @@
             </div>
 
             <nav class="menu">
-                <a href="#" class="itemmenu ativo" data-acao="inicio">Dashboard</a>
-                <a href="#" class="itemmenu" data-acao="indisponivel">Responsáveis</a>
-                <a href="#demandasrecentes" class="itemmenu" data-acao="consultar">Demandas</a>
-                <a href="#" class="itemmenu" data-acao="indisponivel">Projetos</a>
-                <a href="#" class="itemmenu" data-acao="indisponivel">Relatórios</a>
+                <a href="dashboard.html" class="itemmenu ativo">Dashboard</a>
+                <a href="ListDemanda.html" class="itemmenu">Demandas</a>
+                <a href="responsaveis.html" class="itemmenu">Responsáveis</a>
             </nav>
 
             <div class="usuario">
-                <div class="avatar">FM</div>
+                <div class="avatar">UA</div>
 
                 <div class="infousuario">
-                    <strong>Felipe Ferles Moratori</strong>
-                    <span>Administrador</span>
+                    <strong>Usuário aqui</strong>
+                    <span>Nível de acesso aqui</span>
                 </div>
             </div>
         </aside>
@@ -57,7 +55,7 @@
                     </p>
                 </div>
 
-                <button type="button" class="botaoprincipal" id="novademanda">+ Nova demanda</button>
+                <a href="cadastro-edicao-demanda.html" type="button" class="botaoprincipal" id="novademanda">+ Nova demanda</a>
             </header>
 
             <p id="mensagemdashboard" class="mensagemdashboard" role="status" tabindex="-1" hidden></p>
@@ -121,7 +119,7 @@
                             <p>Últimas demandas cadastradas no sistema</p>
                         </div>
 
-                        <button type="button" class="botaosecundario" id="vertodos">Ver todos</button>
+                        <a href="ListDemanda.html" class="botaosecundario" id="vertodos">Ver todos</a>
                     </div>
 
 
@@ -222,7 +220,7 @@
                             <span class="seta">›</span>
                         </a>
 
-                        <a href="#demandasrecentes" class="acao" data-acao="consultar">
+                        <a href="ListDemanda.html" class="acao" data-acao="consultar">
                             <div>
                                 <strong>Consultar demandas</strong>
                                 <span>Visualizar demandas cadastradas</span>
