@@ -87,7 +87,7 @@ app.use(((erro, _req, res, _next) => {
     res.status(500).json({ mensagem: "Não foi possível concluir a operação." });
 }) satisfies express.ErrorRequestHandler);
 
-const PORT = Number(process.env.PORT ?? 3000);
+const PORT = Number(process.env.PORT?.trim() || 3000);
 
 async function iniciarServidor() {
     try {
