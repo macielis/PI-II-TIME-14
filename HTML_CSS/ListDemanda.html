@@ -8,6 +8,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
+<script src="js/sessao.js" defer></script>
 </head>
 <body class="pagina-lista">
 <div class="dashboard">
@@ -28,11 +29,11 @@
     </nav>
 
     <div class="usuario">
-      <div class="avatar">UA</div>
+      <div class="avatar" id="sessao-avatar" aria-hidden="true"></div>
 
       <div class="infousuario">
-        <strong>Usuário aqui</strong>
-        <span>Nível de acesso aqui</span>
+        <strong id="sessao-nome"></strong>
+        <span id="sessao-perfil"></span>
       </div>
     </div>
   </aside>
@@ -319,6 +320,6 @@
   </div>
 </div>
 
-<script src="validacoes.js"></script>
+<script src="js/validacoes.js"></script>
 </body>
 </html>

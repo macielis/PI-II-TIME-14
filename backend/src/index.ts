@@ -8,20 +8,21 @@
 import "dotenv/config";
 import { initPool, closePool } from "./database";
 import express from "express";
-import cors from "cors";
+import { randomBytes } from "node:crypto";
+import path from "node:path";
 import session from "express-session";
-/* import {exigirLogin } from "./autenticacao"; */ //VOU PRECISAR DO ARQUIVO DE AUTENTICACAO.TS
+import { montarAutenticacao, exigirLogin } from "./autenticacao";
 import rotasDetalhes from "./rotas/detalhe_rotas"; 
 
-const segredo = process.env.SESSION_SECRET;
+const demonstracao = process.argv.includes("--demo");
+const segredo = demonstracao ? randomBytes(32).toString("hex") : process.env.SESSION_SECRET;
 if (!segredo || segredo.length < 32) {
     throw new Error("Defina SESSION_SECRET no .env com pelo menos 32 caracteres aleatórios.");
 }
 
 const app = express();
 
-app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: "16kb" }));
 
 
 
@@ -40,17 +41,62 @@ app.use(session({
 
 
 
-/* app.use("/demandas", exigirLogin, rotasDetalhes); */ //VOU PRECISAR DO ARQUIVO DE AUTENTICACAO.TS
-app.use("/demandas", rotasDetalhes);
+montarAutenticacao(app, demonstracao);
+if (demonstracao) {
+    app.use("/demandas", exigirLogin, (_req, res) => {
+        res.status(503).json({ mensagem: "As demandas precisam do Oracle. O servidor está em modo de demonstração." });
+    });
+} else {
+    app.use("/demandas", exigirLogin, rotasDetalhes);
+}
 
+const frontend = path.resolve(__dirname, "../../HTML_CSS");
 app.get("/", (req, res) => {
-    res.send("Hello World!");
+    res.redirect(req.session.usuario ? "/dashboard.html" : "/login.html");
 });
+
+app.get("/login.html", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.sendFile("login.html", { root: frontend });
+});
+app.get(["/estilo.css", "/js/api.js", "/js/login.js", "/js/validacoes.js"], (req, res) => {
+    res.sendFile(req.path, { root: frontend });
+});
+app.get("/cadastro.html", (_req, res) => res.redirect("/login.html"));
+app.use((req, res, next) => {
+    res.setHeader("Cache-Control", "no-store");
+    if (!req.session.usuario) {
+        res.redirect("/login.html");
+        return;
+    }
+    next();
+});
+app.use("/detalhes_javascript", express.static(path.resolve(__dirname, "../../detalhes_javascript")));
+app.use(express.static(frontend));
+
+app.use(((erro, _req, res, _next) => {
+    if (erro.type === "entity.parse.failed") {
+        res.status(400).json({ mensagem: "JSON inválido." });
+        return;
+    }
+    if (erro.type === "entity.too.large") {
+        res.status(413).json({ mensagem: "Requisição muito grande." });
+        return;
+    }
+    console.error("Falha interna do servidor.");
+    res.status(500).json({ mensagem: "Não foi possível concluir a operação." });
+}) satisfies express.ErrorRequestHandler);
 
 const PORT = Number(process.env.PORT ?? 3000);
 
 async function iniciarServidor() {
     try {
+        if (demonstracao) {
+            app.listen(PORT, "127.0.0.1", () => {
+                console.log(`Demonstração sem Oracle em http://127.0.0.1:${PORT}/`);
+            });
+            return;
+        }
         await initPool();
         app.listen(PORT, () => {
             console.log(`Servidor ativo na porta ${PORT}`);

@@ -6,7 +6,8 @@
     <title>Cadastro/Edição de Demandas</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="estilo.css" rel="stylesheet">
-    <script src="ced-script.js" defer></script>
+    <script src="js/ced-script.js" defer></script>
+<script src="js/sessao.js" defer></script>
 </head>
 <!-- feito por matthius schultheis-->
 <body class="pagina-demanda-form">
@@ -28,11 +29,11 @@
             </nav>
 
             <div class="usuario">
-                <div class="avatar">UA</div>
+                <div class="avatar" id="sessao-avatar" aria-hidden="true"></div>
 
                 <div class="infousuario">
-                    <strong>Usuário aqui</strong>
-                    <span>Nível de acesso aqui</span>
+                    <strong id="sessao-nome"></strong>
+                    <span id="sessao-perfil"></span>
                 </div>
             </div>
         </aside>

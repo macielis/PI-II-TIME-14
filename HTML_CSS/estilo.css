@@ -189,6 +189,11 @@ body {
   font-weight: 500;
 }
 
+.menulateral .form-sair {
+  align-self: center;
+  margin-top: 14px;
+}
+
 .menulateral .usuario {
   margin-top: auto;
   padding-top: 20px;

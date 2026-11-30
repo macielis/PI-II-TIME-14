@@ -31,9 +31,10 @@
 
     <link rel="stylesheet" href="estilo.css">
 
-    <script src="detalhes_javascript/detalhes_api.js" defer></script>
-    <script src="detalhes_javascript/detalhes_demanda.js" defer></script>
+    <script src="js/detalhes_api.js" defer></script>
+    <script src="js/detalhes_demanda.js" defer></script>
 
+<script src="js/sessao.js" defer></script>
 </head>
 <body class="pagina-detalhes">
     <div class="dashboard">
@@ -54,11 +55,11 @@
             </nav>
 
             <div class="usuario">
-                <div class="avatar">UA</div>
+                <div class="avatar" id="sessao-avatar" aria-hidden="true"></div>
 
                 <div class="infousuario">
-                    <strong>Usuário aqui</strong>
-                    <span>Nível de acesso aqui</span>
+                    <strong id="sessao-nome"></strong>
+                    <span id="sessao-perfil"></span>
                 </div>
             </div>
         </aside>
