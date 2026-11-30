@@ -70,22 +70,20 @@
                 <div class="cartao">
                     <div class="topocartao">
                         <span class="nomecartao">Demandas</span>
-                        <span class="indicador">+12%</span>
                     </div>
 
-                    <strong class="numerocartao">128</strong>
+                    <strong class="numerocartao" data-total="total">0</strong>
                     <p>Total de demandas cadastradas</p>
                 </div>
 
 
                 <div class="cartao">
                     <div class="topocartao">
-                        <span class="nomecartao">Responsáveis</span>
-                        <span class="indicador">+8%</span>
+                        <span class="nomecartao">Responsáveis com demandas</span>
                     </div>
 
-                    <strong class="numerocartao">76</strong>
-                    <p>Responsáveis cadastrados</p>
+                    <strong class="numerocartao" data-total="responsaveis">0</strong>
+                    <p>Pessoas com pelo menos uma demanda atribuída</p>
                 </div>
 
 
@@ -95,7 +93,7 @@
                         <span class="pontostatus"></span>
                     </div>
 
-                    <strong class="numerocartao">14</strong>
+                    <strong class="numerocartao" data-total="andamento">0</strong>
                     <p>Demandas em andamento</p>
                 </div>
 
@@ -103,10 +101,9 @@
                 <div class="cartao">
                     <div class="topocartao">
                         <span class="nomecartao">Concluídas</span>
-                        <span class="indicador">+5%</span>
                     </div>
 
-                    <strong class="numerocartao">103</strong>
+                    <strong class="numerocartao" data-total="concluidas">0</strong>
                     <p>Demandas finalizadas</p>
                 </div>
 
@@ -133,62 +130,14 @@
                                 <tr>
                                     <th>Demanda</th>
                                     <th>Responsável</th>
-                                    <th>Data</th>
+                                    <th>Data de criação</th>
                                     <th>Projeto</th>
                                     <th>Status</th>
                                 </tr>
                             </thead>
 
-                            <tbody>
-                                <tr>
-                                    <td>#0128</td>
-                                    <td>Mariana Silva</td>
-                                    <td>13/09/2026</td>
-                                    <td>Projeto Integrador II</td>
-                                    <td>
-                                        <span class="status concluido">Concluída</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>#0127</td>
-                                    <td>Lucas Almeida</td>
-                                    <td>12/09/2026</td>
-                                    <td>Projeto Integrador II</td>
-                                    <td>
-                                        <span class="status andamento">Em andamento</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>#0126</td>
-                                    <td>Ana Beatriz</td>
-                                    <td>12/09/2026</td>
-                                    <td>Projeto Integrador II</td>
-                                    <td>
-                                        <span class="status concluido">Concluída</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>#0125</td>
-                                    <td>Gabriel Souza</td>
-                                    <td>11/09/2026</td>
-                                    <td>Projeto Integrador II</td>
-                                    <td>
-                                        <span class="status pendente">Aberta</span>
-                                    </td>
-                                </tr>
-
-                                <tr>
-                                    <td>#0124</td>
-                                    <td>Carolina Lima</td>
-                                    <td>10/09/2026</td>
-                                    <td>Projeto Integrador II</td>
-                                    <td>
-                                        <span class="status concluido">Concluída</span>
-                                    </td>
-                                </tr>
+                            <tbody id="linhas-demandas">
+                                <tr><td colspan="5">Carregando demandas…</td></tr>
                             </tbody>
                         </table>
                     </div>
@@ -224,7 +173,7 @@
                             <span class="seta">›</span>
                         </a>
 
-                        <a href="ListDemanda.html" class="acao" data-acao="consultar">
+                        <a href="ListDemanda.html" class="acao">
                             <div>
                                 <strong>Consultar demandas</strong>
                                 <span>Visualizar demandas cadastradas</span>
@@ -240,17 +189,17 @@
 
                         <div class="linharesumo">
                             <span>Demandas</span>
-                            <strong>34</strong>
+                            <strong data-total="mes">0</strong>
                         </div>
 
                         <div class="linharesumo">
                             <span>Concluídas</span>
-                            <strong>27</strong>
+                            <strong data-total="mesConcluidas">0</strong>
                         </div>
 
                         <div class="linharesumo">
                             <span>Abertas</span>
-                            <strong>7</strong>
+                            <strong data-total="mesAbertas">0</strong>
                         </div>
                     </div>
 

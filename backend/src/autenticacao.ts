@@ -1,6 +1,7 @@
 /*
   Autor: Gabriel Lara Jurgensen
-  Confere credenciais e gerencia a sessão do portal.
+  Descricao: Confere credenciais e gerencia a sessão do portal.
+  Esforço: 6h
 */
 import bcrypt from "bcryptjs";
 import type { Express, RequestHandler } from "express";
@@ -82,13 +83,13 @@ export const exigirLogin: RequestHandler = (req, res, next) => {
     next();
 };
 
-// Contas fictícias usadas apenas quando o servidor inicia com --demo.
+// Contas fictícias usadas apenas quando o servidor inicia com demo.
 function criarBuscaDemonstracao(): BuscarUsuario {
     const senhaHash = bcrypt.hashSync("DemoPI2026!", 10);
     const usuarios: UsuarioComSenha[] = [
-        { id: 1, nome: "Ana Demo", email: "admin@demo.test", perfil: "Administrador", senhaHash },
-        { id: 2, nome: "Bruno Demo", email: "lider@demo.test", perfil: "Lider de Projeto", senhaHash },
-        { id: 3, nome: "Camila Demo", email: "membro@demo.test", perfil: "Membro da Equipe", senhaHash }
+        { id: 1, nome: "Rafael Menezes", email: "admin@demo.test", perfil: "Administrador", senhaHash },
+        { id: 2, nome: "Rafaela Menezes", email: "lider@demo.test", perfil: "Lider de Projeto", senhaHash },
+        { id: 3, nome: "Aurelius Menezes", email: "membro@demo.test", perfil: "Membro da Equipe", senhaHash }
     ];
     return async email => usuarios.find(usuario => usuario.email === email);
 }
