@@ -10,6 +10,7 @@ import { initPool, closePool } from "./database";
 import express from "express";
 import cors from "cors";
 import session from "express-session";
+import path from "path";
 /* import {exigirLogin } from "./autenticacao"; */ //VOU PRECISAR DO ARQUIVO DE AUTENTICACAO.TS
 import rotasDetalhes from "./rotas/detalhe_rotas"; 
 
@@ -22,8 +23,6 @@ const app = express();
 
 app.use(cors());
 app.use(express.json());
-
-
 
 app.use(session({
     name: "portal.sid",
@@ -38,13 +37,23 @@ app.use(session({
     }
 }));
 
-
-
 /* app.use("/demandas", exigirLogin, rotasDetalhes); */ //VOU PRECISAR DO ARQUIVO DE AUTENTICACAO.TS
 app.use("/demandas", rotasDetalhes);
 
+// Serve os arquivos da pasta HTML_CSS e detalhes_javascript
+app.use(express.static(path.join(__dirname, "../../HTML_CSS")));
+app.use("/detalhes_javascript", express.static(path.join(__dirname, "../../detalhes_javascript")));
+
+// Serve os arquivos da pasta HTML_CSS, detalhes_javascript e listDemanda_javascript
+app.use(express.static(path.join(__dirname, "../../HTML_CSS")));
+app.use("/detalhes_javascript", express.static(path.join(__dirname, "../../detalhes_javascript")));
+app.use("/listDemanda_javascript", express.static(path.join(__dirname, "../../listDemanda_javascript")));
+
+
+
+// Abre o dashboard.html. COLOCAR A PÁGINA DE LOGIN - SÓ COLOQUEI ESSA POR ENQUANTO PRA CONSEGUIR ACESSAR
 app.get("/", (req, res) => {
-    res.send("Hello World!");
+    res.sendFile(path.join(__dirname, "../../HTML_CSS/dashboard.html"));
 });
 
 const PORT = Number(process.env.PORT ?? 3000);

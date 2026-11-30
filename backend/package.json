@@ -27,5 +27,8 @@
     "@types/oracledb": "^26.0.1",
     "tsc-watch": "^7.2.1",
     "typescript": "^7.0.2"
+  },
+  "allowScripts": {
+    "oracledb@26.0.0": true
   }
 }

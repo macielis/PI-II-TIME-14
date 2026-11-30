@@ -1,3 +1,10 @@
+<!--
+  ARQUIVO: ListDemanda.html
+  AUTOR: RAMIRO ALEXANDER SEMPERTEGUI RODAS
+  DESCRIÇÃO: IMPLEMENTAÇÃO DA PÁGINA DE LISTAGEM DE DEMANDAS
+  ESFORÇO: 7 HORAS
+-->
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
@@ -53,21 +60,22 @@
       <section class="resumo">
         <div class="card-resumo">
           <div class="rotulo">Total de demandas</div>
-          <div class="valor">8</div>
+          <div class="valor" id="card-total">0</div>
         </div>
         <div class="card-resumo">
           <div class="rotulo">Em andamento</div>
-          <div class="valor roxo">3</div>
+          <div class="valor roxo" id="card-andamento">0</div>
         </div>
         <div class="card-resumo">
           <div class="rotulo">Concluídas</div>
-          <div class="valor positivo">2</div>
+          <div class="valor positivo" id="card-concluidas">0</div>
         </div>
         <div class="card-resumo">
           <div class="rotulo">Atrasadas</div>
-          <div class="valor" style="color:#f87171;">1</div>
+          <div class="valor" id="card-atrasadas" style="color:#f87171;">0</div>
         </div>
       </section>
+
 
       <!-- Adicionar Funcionabilidade de Filtragem de Demandas -->
       <section class="bloco-filtros">
@@ -76,7 +84,7 @@
           <div class="linha-formulario">
             <div class="campo">
               <label for="busca">Buscar</label>
-              <input type="text" id="busca" name="busca" placeholder="Título ou ID da demanda" minlength="2" maxlength="60">
+              <input type="text" id="input-busca" placeholder="Buscar por título, projeto ou ID...">
             </div>
             <div class="campo">
               <label for="status">Status</label>
@@ -100,15 +108,12 @@
             </div>
             <div class="campo">
               <label for="responsavel">Responsável</label>
-              <select id="responsavel" name="responsavel">
-                <option>Todos</option>
-                <option>Ramiro Alexander</option>
-                <option>Gabriel Lara</option>
-                <option>Gabriel Hernandes</option>
-              </select>
+              <input type="text" id="input-responsavel" list="lista-responsaveis" placeholder="Digite o nome do responsável...">
+              <datalist id="lista-responsaveis"></datalist>
             </div>
             <div class="campo campo-acao">
-              <button class="btn btn-primario" type="submit">Aplicar filtros</button>
+              <button type="submit" id="btn-aplicar-filtros" class="btn btn-primario">Aplicar filtros</button>
+              <button type="button" id="btn-limpar-filtros" class="btn btn-secundario">Limpar filtros</button>
             </div>
           </div>
         </form>
@@ -132,193 +137,27 @@
                 <th>Ações</th>
               </tr>
             </thead>
-            <tbody>
-              <tr>
-                <td class="id-demanda">#0142</td>
-                <td class="titulo-demanda">Listagem de Demandas
-                  <span>Módulo de Demandas</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">RA</div>
-                    Ramiro Alexander
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-alta">Alta</span></td>
-                <td><span class="badge badge-andamento">Em andamento</span></td>
-                <td>18/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <a href="detalhes_demanda.html" class="btn btn-secundario btn-pequeno">Ver</a>
-                  <a href=""cadastro-edicao-demanda.html class="btn btn-primario btn-pequeno">Editar</a> <!-- COLOCAR A PÁGINA PARA EDIÇÃO DE DEMANDA(nn tem por enquanto) -->
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0143</td>
-                <td class="titulo-demanda">Cadastro de nova demanda
-                  <span>Módulo de Demandas</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">RA</div>
-                    Ramiro Alexander
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-critica">Crítica</span></td>
-                <td><span class="badge badge-pendente">Pendente</span></td>
-                <td>30/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0144</td>
-                <td class="titulo-demanda">Validações de formulário
-                  <span>Módulo de Demandas</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">RA</div>
-                    Ramiro Alexander
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-alta">Alta</span></td>
-                <td><span class="badge badge-andamento">Em andamento</span></td>
-                <td>20/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0145</td>
-                <td class="titulo-demanda">Tela de login
-                  <span>Módulo de Autenticação</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">GL</div>
-                    Gabriel Lara
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-alta">Alta</span></td>
-                <td><span class="badge badge-concluida">Concluída</span></td>
-                <td>05/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0146</td>
-                <td class="titulo-demanda">Dashboard de indicadores
-                  <span>Módulo de Dashboard</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">FF</div>
-                    Felipe Ferles
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-media">Média</span></td>
-                <td><span class="badge badge-andamento">Em andamento</span></td>
-                <td>28/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0147</td>
-                <td class="titulo-demanda">Integração com API de feriados
-                  <span>Módulo de Demandas</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">GH</div>
-                    Gabriel Hernandes
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-baixa">Baixa</span></td>
-                <td><span class="badge badge-pendente">Pendente</span></td>
-                <td>15/10/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0148</td>
-                <td class="titulo-demanda">Correção de bug na listagem
-                  <span>Módulo de Demandas</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">MS</div>
-                    Mathius Schultheis
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-critica">Crítica</span></td>
-                <td><span class="badge badge-atrasada">Atrasada</span></td>
-                <td>12/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#0149</td>
-                <td class="titulo-demanda">Documentação técnica do sistema
-                  <span>Documentação</span>
-                </td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">RA</div>
-                    Ramiro Alexander
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-baixa">Baixa</span></td>
-                <td><span class="badge badge-concluida">Concluída</span></td>
-                <td>01/09/2026</td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
+            <tbody id="tabela-demandas">
+            <!-- DEMANDAS DO BANCO AQUI -->
             </tbody>
+
           </table>
         </div>
 
         <div class="rodape-tabela">
-          <span>Exibindo 8 de 8 demandas</span> <!-- Quantidade de demandas por página e total -->
-          <div class="paginacao">
-            <button class="ativo">1</button>
-            <button>2</button>
-            <button>3</button>
-            <button>›</button>
+          <div id="texto-paginacao">Exibindo 0 de 0 demandas</div>
+          <!-- Exemplo de como deve ficar a div dos botões no rodapé da tabela -->
+          <div class="paginacao" id="paginacao-botoes">
+            <!-- Os botões 1 2 3 > serão gerados dinamicamente aqui -->
           </div>
+
         </div>
       </section>
     </main>
   </div>
 </div>
 
-<script src="validacoes.js"></script>
+<script src="/listDemanda_javascript/listDemanda.js"></script>
+<script src="ListDemandaVal.js"></script>
 </body>
 </html>

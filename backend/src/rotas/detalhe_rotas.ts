@@ -12,6 +12,32 @@ import {Request, Response, Router } from "express";
 
 const rota = Router();
 
+// Rota 0: Lista todas as demandas cadastradas
+rota.get("/", async (req, res) => {
+    let conn;
+    try {
+        conn = await getConn();
+        const result = await conn.execute(
+            `SELECT d.id_demanda AS "id",
+                    d.titulo AS "titulo",
+                    p.nome_projeto AS "projeto",
+                    r.nome AS "responsavel",
+                    d.prioridade AS "prioridade",
+                    d.status AS "status",
+                    d.prazo_finalizar AS "prazoFinalizar"
+             FROM demandas d
+             JOIN projetos p ON p.id_projeto = d.id_projeto
+             LEFT JOIN usuarios r ON r.id_usuario = d.id_responsavel
+             ORDER BY d.id_demanda DESC`
+        );
+        return res.status(200).json(result.rows ?? []);
+    } catch (erro) {
+        console.error(erro);
+        return res.status(500).json({ mensagem: "Erro ao listar demandas!" });
+    } finally {
+        if (conn) await conn.close();
+    }
+});
 
 
 
