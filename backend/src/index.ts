@@ -71,8 +71,10 @@ app.use((req, res, next) => {
     }
     next();
 });
+/* 
 app.use("/detalhes_javascript", express.static(path.resolve(__dirname, "../../detalhes_javascript")));
 app.use("/listDemanda_javascript", express.static(path.resolve(__dirname, "../../listDemanda_javascript")));
+*/
 app.use(express.static(frontend));
 
 app.use(((erro, _req, res, _next) => {
