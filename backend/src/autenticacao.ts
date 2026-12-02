@@ -7,7 +7,7 @@ import bcrypt from "bcryptjs";
 import type { Express, RequestHandler } from "express";
 import { getConn } from "./database";
 
-type Perfil = "Administrador" | "Lider de Projeto" | "Membro da Equipe";
+export type Perfil = "Administrador" | "Lider de Projeto" | "Membro da Equipe";
 
 interface UsuarioSessao {
     id: number;
@@ -78,6 +78,22 @@ const criarAutenticacao = (buscarUsuario: BuscarUsuario): RequestHandler => asyn
 export const exigirLogin: RequestHandler = (req, res, next) => {
     if (!req.session.usuario) {
         res.status(401).json({ mensagem: "Faça login para continuar." });
+        return;
+    }
+    next();
+};
+
+// Libera a rota só para os perfis informados.
+// 401 = sem sessão; 403 = sessão válida, mas o perfil não tem permissão.
+// Exemplo: app.post("/demandas", exigirPerfil("Administrador", "Lider de Projeto"), ...)
+export const exigirPerfil = (...perfis: Perfil[]): RequestHandler => (req, res, next) => {
+    const usuario = req.session.usuario;
+    if (!usuario) {
+        res.status(401).json({ mensagem: "Faça login para continuar." });
+        return;
+    }
+    if (!perfis.includes(usuario.perfil)) {
+        res.status(403).json({ mensagem: "Seu perfil não tem permissão para esta ação." });
         return;
     }
     next();

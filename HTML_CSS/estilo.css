@@ -67,6 +67,12 @@ body {
   color: var(--texto-principal);
 }
 
+/* Elementos escondidos (ex.: restritos por perfil) nunca aparecem, mesmo
+   quando a classe do componente define "display" */
+[hidden] {
+  display: none !important;
+}
+
 /* Links do dashboard, da listagem e da barra lateral */
 :where(.menulateral, .pagina-dashboard, .pagina-lista) a {
   text-decoration: none;

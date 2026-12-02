@@ -1,18 +1,50 @@
-// ARQUIVO: ListDemandaVal.js
+// ARQUIVO: ListDemanda.js
 // AUTOR: RAMIRO ALEXANDER SEMPERTEGUI RODAS
 // DESCRIÇÃO: IMPLEMENTAÇÃO DAS ROTAS PARA A PÁGINA ListDemanda.html
-// ESFORÇO: 8 HORAS
+// ESFORÇO: 14 HORAS
 
+// ------- ESTADO GLOBAL E CONSTANTES DE PAGINACAO -------
 let todasDemandas = [];
 let demandasFiltradas = [];
 let paginaAtual = 1;
 const ITENS_POR_PAGINA = 10;
 
+// ------- PERFIS E PERMISSOES DO USUARIO -------
+let usuarioLogado = null;
+const PERFIS_QUE_EDITAM = ["Administrador", "Lider de Projeto"];
+
+// ------- SANITIZACAO DE HTML CONTRA XSS -------
+function escaparHtml(valor) {
+    return String(valor ?? "").replace(/[&<>"']/g, caractere => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+    }[caractere]));
+}
+
+// ------- VERIFICACAO DE RESPONSABILIDADE NA DEMANDA -------
+function ehResponsavel(demanda) {
+    if (!usuarioLogado) return false;
+    if (demanda.responsavelId != null) return Number(demanda.responsavelId) === usuarioLogado.id;
+    return removerAcentos(demanda.responsavel) === removerAcentos(usuarioLogado.nome);
+}
+
+// ------- REGRA DE PERMISSAO PARA EDITAR DEMANDA -------
+function podeEditarDemanda(demanda) {
+    if (!usuarioLogado) return false;
+    if (PERFIS_QUE_EDITAM.includes(usuarioLogado.perfil)) return true;
+    if (usuarioLogado.perfil !== "Membro da Equipe") return false;
+
+    const status = removerAcentos(demanda.status);
+    const statusPermiteAvancar = status.includes("aberta") || status.includes("andamento");
+    return ehResponsavel(demanda) && statusPermiteAvancar;
+}
+
+// ------- TIRAR ACENTO E MINUSCULAS DO TEXTO -------
 function removerAcentos(texto) {
     if (!texto) return "";
     return String(texto).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 }
 
+// ------- CRIAR O AVATAR(FOTINHAS COM AS INICIAIS) -------
 function gerarIniciais(nome) {
     if (!nome) return "--";
     const partes = nome.trim().split(" ").filter(Boolean);
@@ -20,6 +52,7 @@ function gerarIniciais(nome) {
     return (partes.at(0).charAt(0) + partes.at(-1).charAt(0)).toUpperCase();
 }
 
+// ------- MAPEAMENTO DE CLASSE CSS POR PRIORIDADE -------
 function obterClassePrioridade(prioridade) {
     const p = removerAcentos(prioridade);
     if (p.includes("critica")) return "prioridade-critica";
@@ -28,6 +61,7 @@ function obterClassePrioridade(prioridade) {
     return "prioridade-baixa";
 }
 
+// ------- MAPEAMENTO DE CLASSE CSS POR STATUS -------
 function obterClasseStatus(status) {
     const s = removerAcentos(status);
     if (s.includes("andamento")) return "badge-andamento";
@@ -36,6 +70,7 @@ function obterClasseStatus(status) {
     return "badge-pendente";
 }
 
+// ------- VERIFICACAO DE DEMANDA ATRASADA POR STATUS OU PRAZO -------
 function verificarSeEstaAtrasada(demanda) {
     if (removerAcentos(demanda.status).includes("atrasada")) return true;
     if (!demanda.prazoFinalizar) return false;
@@ -48,6 +83,7 @@ function verificarSeEstaAtrasada(demanda) {
     return prazo < hoje && naoFinalizada;
 }
 
+// ------- LOCALIZACAO DOS INPUTS E SELECTS DE FILTRO -------
 function obterCamposDeFiltro() {
     const inputs = Array.from(document.querySelectorAll("input[type='text'], input:not([type])"));
     const selects = Array.from(document.querySelectorAll("select"));
@@ -60,6 +96,7 @@ function obterCamposDeFiltro() {
     };
 }
 
+// ------- POPULACAO DO DATALIST DE RESPONSAVEIS -------
 function configurarAutocompleteResponsavel(demandas) {
     const { inputResponsavel } = obterCamposDeFiltro();
     if (!inputResponsavel) return;
@@ -73,9 +110,10 @@ function configurarAutocompleteResponsavel(demandas) {
     inputResponsavel.setAttribute("list", "lista-responsaveis");
 
     const nomesUnicos = [...new Set(demandas.map(d => d.responsavel).filter(Boolean))];
-    datalist.innerHTML = nomesUnicos.map(nome => `<option value="${nome}">`).join("");
+    datalist.innerHTML = nomesUnicos.map(nome => `<option value="${escaparHtml(nome)}">`).join("");
 }
 
+// ------- ATUALIZACAO DOS CARDS DE RESUMO -------
 function atualizarCards(demandas) {
     const total = demandas.length;
     const emAndamento = demandas.filter(d => removerAcentos(d.status).includes("andamento")).length;
@@ -93,6 +131,7 @@ function atualizarCards(demandas) {
     if (cardAtrasadas) cardAtrasadas.textContent = atrasadas;
 }
 
+// ------- NAVEGACAO PARA PAGINA ESPECIFICA -------
 function irParaPagina(novaPagina) {
     const totalPaginas = Math.max(1, Math.ceil(demandasFiltradas.length / ITENS_POR_PAGINA));
     if (novaPagina < 1 || novaPagina > totalPaginas) return;
@@ -101,6 +140,7 @@ function irParaPagina(novaPagina) {
     renderizarTabela();
 }
 
+// ------- RENDERIZACAO DOS BOTOES DE PAGINACAO -------
 function renderizarBotoesPaginacao() {
     const containerBotoes = document.getElementById("paginacao-botoes");
     if (!containerBotoes) return;
@@ -112,17 +152,15 @@ function renderizarBotoesPaginacao() {
 
     if (totalFiltrado === 0) return;
 
-    // Calcula a janela deslizante de 3 páginas:
-    // Pág 1 -> [1, 2, 3] | Pág 2 -> [1, 2, 3] | Pág 3 -> [2, 3, 4] | Pág 4 -> [3, 4, 5]
+    // ------- CALCULO DA JANELA DE 3 PAGINAS -------
     let inicioJanela = Math.max(1, paginaAtual - 1);
     let fimJanela = Math.min(totalPaginas, inicioJanela + 2);
 
-    // Garante que mostre até 3 botões quando chegar nas últimas páginas
     if (fimJanela - inicioJanela < 2) {
         inicioJanela = Math.max(1, fimJanela - 2);
     }
 
-    // Cria os botões numéricos (ex: 1, 2, 3 ou 2, 3, 4)
+    // ------- BOTOES NUMERICOS DE PAGINA -------
     for (let i = inicioJanela; i <= fimJanela; i++) {
         const btn = document.createElement("button");
         btn.type = "button";
@@ -136,7 +174,7 @@ function renderizarBotoesPaginacao() {
         containerBotoes.appendChild(btn);
     }
 
-    // Cria o botão de avançar "›"
+    // ------- BOTAO DE PROXIMA PAGINA -------
     const btnProximo = document.createElement("button");
     btnProximo.type = "button";
     btnProximo.innerHTML = "&rsaquo;";
@@ -153,6 +191,7 @@ function renderizarBotoesPaginacao() {
     containerBotoes.appendChild(btnProximo);
 }
 
+// ------- RENDERIZACAO DAS LINHAS DA TABELA -------
 function renderizarTabela() {
     const tbody = document.getElementById("tabela-demandas") || document.querySelector("table tbody");
     const textoPaginacao = document.getElementById("texto-paginacao");
@@ -161,6 +200,7 @@ function renderizarTabela() {
     if (!tbody) return;
     tbody.innerHTML = "";
 
+    // ------- ESTADO VAZIO QUANDO NAO HA DEMANDAS -------
     if (totalFiltrado === 0) {
         tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Nenhuma demanda encontrada.</td></tr>`;
         if (textoPaginacao) {
@@ -170,6 +210,7 @@ function renderizarTabela() {
         return;
     }
 
+    // ------- FATIAMENTO DA PAGINA ATUAL E CONTADOR -------
     const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
     const fim = inicio + ITENS_POR_PAGINA;
     const demandasDaAba = demandasFiltradas.slice(inicio, fim);
@@ -180,6 +221,7 @@ function renderizarTabela() {
         textoPaginacao.textContent = `Exibindo ${qtdNaAba} de ${totalFiltrado} ${palavra}`;
     }
 
+    // ------- MONTAGEM DE CADA LINHA DA TABELA -------
     demandasDaAba.forEach(d => {
         const idFormatado = "#" + String(d.id).padStart(4, "0");
         const iniciais = gerarIniciais(d.responsavel);
@@ -190,26 +232,30 @@ function renderizarTabela() {
             ? new Date(d.prazoFinalizar).toLocaleDateString("pt-BR")
             : "Sem prazo";
 
+        const botaoEditar = podeEditarDemanda(d)
+            ? `<a href="cadastro-edicao-demanda.html?id=${encodeURIComponent(d.id)}" class="btn btn-primario btn-pequeno">Editar</a>`
+            : "";
+
         const linha = `
             <tr>
                 <td>${idFormatado}</td>
                 <td>
-                    <strong>${d.titulo}</strong><br>
-                    <small>${d.projeto}</small>
+                    <strong>${escaparHtml(d.titulo)}</strong><br>
+                    <small>${escaparHtml(d.projeto)}</small>
                 </td>
                 <td>
                     <div class="responsavel">
-                        <div class="avatar">${iniciais}</div>
-                        ${responsavelNome}
+                        <div class="avatar">${escaparHtml(iniciais)}</div>
+                        ${escaparHtml(responsavelNome)}
                     </div>
                 </td>
-                <td><span class="prioridade ${classePrioridade}">${d.prioridade}</span></td>
-                <td><span class="badge ${classeStatus}">${d.status}</span></td>
+                <td><span class="prioridade ${classePrioridade}">${escaparHtml(d.prioridade)}</span></td>
+                <td><span class="badge ${classeStatus}">${escaparHtml(d.status)}</span></td>
                 <td>${prazo}</td>
                 <td>
                     <div class="acoes-tabela">
-                        <a href="detalhes_demanda.html?id=${d.id}" class="btn btn-secundario btn-pequeno">Ver</a>
-                        <a href="cadastro-edicao-demanda.html?id=${d.id}" class="btn btn-primario btn-pequeno">Editar</a>
+                        <a href="detalhes_demanda.html?id=${encodeURIComponent(d.id)}" class="btn btn-secundario btn-pequeno">Ver</a>
+                        ${botaoEditar}
                     </div>
                 </td>
             </tr>
@@ -220,6 +266,7 @@ function renderizarTabela() {
     renderizarBotoesPaginacao();
 }
 
+// ------- APLICACAO DOS FILTROS DE BUSCA, RESPONSAVEL, STATUS E PRIORIDADE -------
 function aplicarFiltros(event) {
     if (event) event.preventDefault();
 
@@ -264,6 +311,7 @@ function aplicarFiltros(event) {
     renderizarTabela();
 }
 
+// ------- LIMPEZA DOS CAMPOS DE FILTRO E RESTAURACAO DA LISTA -------
 function limparFiltros(event) {
     if (event) event.preventDefault();
 
@@ -279,10 +327,26 @@ function limparFiltros(event) {
     renderizarTabela();
 }
 
+// ------- BUSCA DE SESSAO E CARREGAMENTO DAS DEMANDAS VIA API -------
 async function carregarDemandas() {
     const tbody = document.getElementById("tabela-demandas") || document.querySelector("table tbody");
     try {
+        // ------- VALIDACAO DA SESSAO ANTES DE BUSCAR DADOS -------
+        usuarioLogado = await window.sessaoPronta;
+        if (!usuarioLogado) {
+            if (tbody) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;">Não foi possível confirmar sua sessão.</td></tr>`;
+            }
+            return;
+        }
+
+        // ------- REQUISICAO GET EM DEMANDAS E TRATAMENTO DE ERRO -------
         const resposta = await fetch("/demandas");
+        if (resposta.status === 401) {
+            window.location.replace("/login.html");
+            return;
+        }
+        if (!resposta.ok) throw new Error(`Servidor respondeu ${resposta.status}`);
         const dados = await resposta.json();
         todasDemandas = Array.isArray(dados) ? dados : [];
         demandasFiltradas = [...todasDemandas];
@@ -298,6 +362,7 @@ async function carregarDemandas() {
     }
 }
 
+// ------- INICIALIZACAO E REGISTRO DE EVENTOS DO DOM -------
 document.addEventListener("DOMContentLoaded", () => {
     carregarDemandas();
 

@@ -54,6 +54,7 @@ async function cadastrarComentarioApi(demandaId, comentario) {
 }
 
 
+
 //GET históricos pelo ID
 async function listarHistoricoApi(demandaId) {
     const resposta = await fetch(

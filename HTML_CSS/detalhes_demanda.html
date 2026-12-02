@@ -51,7 +51,7 @@
             <nav class="menu">
                 <a href="dashboard.html" class="itemmenu">Dashboard</a>
                 <a href="ListDemanda.html" class="itemmenu">Demandas</a>
-                <a href="responsaveis.html" class="itemmenu">Responsáveis</a>
+                <a href="responsaveis.html" class="itemmenu" data-perfis="Administrador,Lider de Projeto" hidden>Responsáveis</a>
             </nav>
 
             <div class="usuario">
@@ -62,6 +62,9 @@
                     <span id="sessao-perfil"></span>
                 </div>
             </div>
+            <form class="form-sair" action="/logout" method="post">
+                <button class="botaosecundario" type="submit">Sair</button>
+            </form>
         </aside>
 
         <div class="area-pagina">
@@ -75,9 +78,9 @@
                         <div class="cards">
                             <div class="card_cabecalho">
                                 <p class="card_titulo">ID da Demanda</p>
-                                <p class="card_detalhes card_detalhes_ativo" id="statusDemanda">Aberta</p>
+                                <p class="card_detalhes card_detalhes_ativo" id="statusDemanda">...</p>
                             </div>
-                            <div class="card_valor" id="idDemanda">#1</div>
+                            <div class="card_valor" id="idDemanda">...</div>
                         </div>
 
 
@@ -86,7 +89,7 @@
                             <div class="card_cabecalho">
                                 <p class="card_titulo">Status</p>
                             </div>
-                            <div class="card_valor" id="statusDetalheDemanda">Aberta</div>
+                            <div class="card_valor" id="statusDetalheDemanda">...</div>
                         </div>
 
 
@@ -94,9 +97,8 @@
                         <div class="cards">
                             <div class="card_cabecalho">
                                 <p class="card_titulo">Prioridade</p>
-                                <p class="card_detalhes card_detalhes_prioridade">Alta</p>
                             </div>
-                            <div class="card_valor card_valor_prioridade" id="prioridadeDemanda">Alta</div>
+                            <div class="card_valor card_valor_prioridade" id="prioridadeDemanda">...</div>
                         </div>
 
 
@@ -106,12 +108,12 @@
                                 <p class="card_titulo">Tipo de Demanda</p>
                             </div>
                             <div>
-                                <div class="card_valor" id="tipoDemanda">Tarefa</div>
+                                <div class="card_valor" id="tipoDemanda">...</div>
                             </div>
                         </div>
                     </div>    
 
-                    <p class="link_editar">(link para editar demanda)</p>
+                    <button type="button" id="btnEditarDemanda" class="link_editar" style="display: none;">Editar Demanda</button>
                 </section>
 
         <!-- ======= DESCRIÇÃO / INFORMAÇÕES ======= -->
@@ -137,7 +139,7 @@
 
                             <div class="conteudo_descricao">
                                 <p id="descricaoDemanda">
-                                    aqui jás uma descrição da demanda selecionada.
+                                    ...
                                 </p>
                             </div>
                         </div>
@@ -167,37 +169,37 @@
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-tag"></i>
                                     <p>Tipo</p>
-                                    <strong id="tipoDemandaInfo">Tarefa</strong>
+                                    <strong id="tipoDemandaInfo">...</strong>
                                 </div>
 
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-briefcase"></i>
                                     <p>Projeto</p>
-                                    <strong id="projetoDemanda">Tech Academy</strong>
+                                    <strong id="projetoDemanda">...</strong>
                                 </div>
 
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-user"></i>
                                     <p>Responsável</p>
-                                    <strong id="responsavelDemanda">João</strong>
+                                    <strong id="responsavelDemanda">...</strong>
                                 </div>
 
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-calendar-check"></i>
                                     <p>Prazo</p>
-                                    <strong id="prazoDemanda">10/09/2026</strong>
+                                    <strong id="prazoDemanda">...</strong>
                                 </div>
 
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-calendar"></i>
                                     <p>Criada em</p>
-                                    <strong id="dataCriacaoDemanda">05/09/2026</strong>
+                                    <strong id="dataCriacaoDemanda">...</strong>
                                 </div>
 
                                 <div class="informacao_item">
                                     <i class="fa-solid fa-rotate"></i>
                                     <p>Última atualização</p>
-                                    <strong id="dataAtualizacaoDemanda">06/09/2026</strong>
+                                    <strong id="dataAtualizacaoDemanda">...</strong>
                                 </div>
                             </div>
                         </div>
