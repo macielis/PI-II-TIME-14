@@ -71,13 +71,39 @@ rota.get("/:id", async (req: Request, res: Response) => {
             { id }
         );
 
-        const demanda = result.rows?.[0];
+        const demanda = result.rows?.[0] as {
+            id: number;
+            projetoId: number;
+            responsavelId: number | null;
+            [key: string]: unknown;
+        } | undefined;
 
         if (!demanda) {
             return res.status(404).json({ mensagem: "Demanda não encontrada!" });
         }
 
-        return res.status(200).json(demanda);
+        const usuario = req.session.usuario;
+        let podeEditar = false;
+
+        if (usuario) {
+            if (usuario.perfil === "Administrador") {
+                podeEditar = true;
+            } else if (usuario.perfil === "Lider de Projeto") {
+                const vinculo = await conn.execute(
+                    `SELECT 1
+                       FROM vinculado
+                      WHERE id_usuario = :usuarioId
+                        AND id_projeto = :projetoId
+                      FETCH FIRST 1 ROWS ONLY`,
+                    { usuarioId: usuario.id, projetoId: demanda.projetoId }
+                );
+                podeEditar = (vinculo.rows?.length ?? 0) > 0;
+            } else if (usuario.perfil === "Membro da Equipe") {
+                podeEditar = demanda.responsavelId === usuario.id;
+            }
+        }
+
+        return res.status(200).json({ ...demanda, podeEditar });
     } catch (erro) {
         console.error(erro);
         return res.status(500).json({ mensagem: "Erro ao buscar demanda!" });
@@ -136,14 +162,11 @@ rota.post("/:id/comentarios", async (req: Request, res: Response) => {
     const demandaId = Number(req.params.id);
     const { texto } = req.body;
 
-//O usuário vem da sessão (login), e não do que o navegador envia.
-/* 
     const usuarioId = req.session.usuario?.id;
 
     if (!usuarioId) {
         return res.status(401).json({ mensagem: "Faça login para continuar." });
-    }
-     */
+    }  
 
     if (typeof texto !== "string" || texto.trim() === "") {
         return res.status(400).json({ mensagem: "O comentário não deve ser vazio!" });
@@ -166,16 +189,13 @@ rota.post("/:id/comentarios", async (req: Request, res: Response) => {
             return res.status(404).json({ mensagem: "Demanda não encontrada!" });
         }
 
-//O ID e a data são gerados pelo próprio banco.
-//Não precisa mais conferir se o usuário existe. Ele vem de um login válido.
-/* 
         await conn.execute(
             `INSERT INTO comentarios (id_demanda, id_usuario, texto)
              VALUES (:demandaId, :usuarioId, :texto)`,
             { demandaId, usuarioId, texto: texto.trim() },
             { autoCommit: true }
         );
-         */
+        
 
         return res.status(201).json({ mensagem: "Comentário enviado com sucesso!" });
     } catch (erro) {

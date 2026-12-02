@@ -1320,8 +1320,10 @@ tbody tr:last-child td {
   color: #ffffff;
   text-decoration: none;
   padding: 12px 24px;
+  border: none;
   border-radius: 8px;
   box-shadow: 0 4px 8px -1px black;
+  cursor: pointer;
   transition: all 0.15s ease; /* transição suave */
 }
 

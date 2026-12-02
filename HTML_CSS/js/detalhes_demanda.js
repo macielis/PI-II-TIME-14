@@ -97,6 +97,14 @@ async function carregarDemanda() {
         preencherCampo("dataCriacaoDemanda", demanda.dataCriacao);
         preencherCampo("dataAtualizacaoDemanda", demanda.dataUltimaAtualizacao);
 
+        const botaoEditar = document.getElementById("btnEditarDemanda");
+        if (botaoEditar) {
+            botaoEditar.style.display = demanda.podeEditar ? "" : "none";
+            botaoEditar.onclick = () => {
+                window.location.href = `cadastro-edicao-demanda.html?id=${demandaId}`;
+            };
+        }
+
     } catch (erro) {
         console.error("Erro ao carregar demanda:", erro);
         alert("Não foi possível carregar os dados da demanda: " + erro.message);
@@ -106,7 +114,7 @@ async function carregarDemanda() {
 
 //===============================================
 
-
+//Validação em JS para o comentário.
 formulario.addEventListener("submit", async function (event) {
     event.preventDefault();
     limparErro();
@@ -123,6 +131,7 @@ formulario.addEventListener("submit", async function (event) {
         const dadosComentario = {
 //Inativado para funcionar com a sessão criada
             /* usuarioId: 1, */
+//Nome da chave e comentario digitado.
             texto: comentario
         };
 
