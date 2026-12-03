@@ -24,6 +24,7 @@ rota.get("/", async (req, res) => {
                     r.nome AS "responsavel",
                     r.id_usuario AS "responsavelId",
                     d.prioridade AS "prioridade",
+                    d.tipo AS "tipo",
                     d.status AS "status",
                     TO_CHAR(d.data_criacao, 'YYYY-MM-DD') AS "dataCriacao",
                     d.prazo_finalizar AS "prazoFinalizar"

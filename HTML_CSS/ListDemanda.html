@@ -98,10 +98,21 @@
               <label for="status">Status</label>
               <select id="status" name="status">
                 <option>Todos</option>
-                <option>Pendente</option>
+                <option>Aberta</option>
                 <option>Em andamento</option>
+                <option>Em revisão</option>
                 <option>Concluída</option>
-                <option>Atrasada</option>
+                <option>Cancelada</option>
+              </select>
+            </div>
+            <div class="campo">
+              <label for="classificacao">Classificação</label>
+              <select id="classificacao" name="classificacao">
+                <option>Todas</option>
+                <option>Tarefa</option>
+                <option>Defeito</option>
+                <option>Melhoria</option>
+                <option>Documentação</option>
               </select>
             </div>
             <div class="campo">
@@ -119,10 +130,6 @@
               <input type="text" id="input-responsavel" list="lista-responsaveis" placeholder="Digite o nome do responsável...">
               <datalist id="lista-responsaveis"></datalist>
             </div>
-            <div class="campo campo-acao">
-              <button type="submit" id="btn-aplicar-filtros" class="btn btn-primario">Aplicar filtros</button>
-              <button type="button" id="btn-limpar-filtros" class="btn btn-secundario">Limpar filtros</button>
-            </div>
           </div>
         </form>
       </section>
@@ -139,6 +146,7 @@
               <tr>
                 <th>ID</th>
                 <th>Demanda</th>
+                <th>Classificação</th>
                 <th>Responsável</th>
                 <th>Prioridade</th>
                 <th>Status</th>

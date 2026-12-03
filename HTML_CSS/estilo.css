@@ -16,7 +16,7 @@
 
 
 /* ==========================================================================
-  1. VARIÁVEIS
+1. VARIÁVEIS
 ========================================================================== */
 
 :root {
@@ -49,7 +49,7 @@
 
 
 /* ==========================================================================
-  2. BASE E COMPONENTES COMPARTILHADOS
+2. BASE E COMPONENTES COMPARTILHADOS
 ========================================================================== */
 
 /* Reset das páginas que usavam `*` (acesso, dashboard e listagem) */
@@ -259,6 +259,14 @@ body {
   }
 }
 
+@media (max-height: 650px) {
+  .menulateral {
+    height: auto;
+    min-height: 100vh;
+    position: static;
+  }
+}
+
 /* Botões (acesso, dashboard e listagem) */
 .botaoprincipal,
 .botaosecundario,
@@ -315,7 +323,7 @@ tbody tr:last-child td {
 
 
 /* ==========================================================================
-  3. LOGIN / CADASTRO  (body.pagina-acesso)
+3. LOGIN / CADASTRO  (body.pagina-acesso)
 ========================================================================== */
 
 .pagina-acesso {
@@ -564,7 +572,7 @@ tbody tr:last-child td {
 
 
 /* ==========================================================================
-  4. DASHBOARD  (body.pagina-dashboard)
+4. DASHBOARD  (body.pagina-dashboard)
 ========================================================================== */
 
 .pagina-dashboard {
@@ -868,7 +876,7 @@ tbody tr:last-child td {
 
 
 /* ==========================================================================
-  5. LISTAGEM DE DEMANDAS  (body.pagina-lista)
+5. LISTAGEM DE DEMANDAS  (body.pagina-lista)
 ========================================================================== */
 
 .pagina-lista {
@@ -876,9 +884,13 @@ tbody tr:last-child td {
   line-height: 1.5;
 }
 
+:where(.pagina-lista) .area-pagina {
+  overflow-x: auto;
+}
+
 /* Principal */
 :where(.pagina-lista) main {
-  max-width: 1200px;
+  max-width: 1400px;
   margin: 0 auto;
   padding: 24px 32px 48px;
 }
@@ -1039,13 +1051,24 @@ tbody tr:last-child td {
   border-bottom: 1px solid var(--borda);
 }
 
-.tabela-scroll {
-  scrollbar-width: none;      /* Firefox */
-  -ms-overflow-style: none;   /* IE/Edge legado */
+:where(.pagina-lista) .tabela-scroll {
+  overflow-x: auto;
+  scrollbar-width: thin;
+  -ms-overflow-style: auto;
 }
 
-.tabela-scroll::-webkit-scrollbar {
-  display: none;               /* Chrome, Safari, Edge novo */
+:where(.pagina-lista) .tabela-scroll::-webkit-scrollbar {
+  display: block;
+  height: 8px;
+}
+
+:where(.pagina-lista) .tabela-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--borda);
+  border-radius: 999px;
+}
+
+:where(.pagina-lista) table {
+  min-width: 820px;
 }
 
 :where(.pagina-lista) thead th {
@@ -1053,14 +1076,14 @@ tbody tr:last-child td {
   font-size: 13px;
   font-weight: 600;
   color: var(--texto-secundario);
-  padding: 14px 24px;
+  padding: 14px 18px;
   border-bottom: 1px solid var(--borda);
   background-color: rgba(17, 24, 39, 0.4);
   white-space: nowrap;
 }
 
 :where(.pagina-lista) tbody td {
-  padding: 16px 24px;
+  padding: 14px 18px;
   font-size: 14px;
   color: var(--texto-principal);
   border-bottom: 1px solid var(--borda);
@@ -1100,6 +1123,42 @@ tbody tr:last-child td {
   flex-shrink: 0;
   font-size: 12px;
   font-weight: 600;
+}
+
+/* CLASSIFICAÇÃO */
+
+.classificacao {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.classificacao-tarefa {
+  background-color: rgba(167, 139, 250, 0.15);
+  color: var(--lilas);
+}
+
+.classificacao-defeito {
+  background-color: rgba(248, 113, 113, 0.15);
+  color: var(--vermelho);
+}
+
+.classificacao-melhoria {
+  background-color: rgba(34, 197, 94, 0.15);
+  color: var(--verde);
+}
+
+.classificacao-documentacao {
+  background-color: rgba(209, 238, 79, 0.15);
+  color: #f1e75b;
+}
+
+.classificacao-padrao {
+  background-color: rgba(209, 213, 219, 0.12);
+  color: var(--texto-secundario);
 }
 
 /* Status e prioridade */
@@ -1214,7 +1273,7 @@ tbody tr:last-child td {
 
 
 /* ==========================================================================
-  6. DETALHES DA DEMANDA  (body.pagina-detalhes)
+6. DETALHES DA DEMANDA  (body.pagina-detalhes)
   Usa Bootstrap (carregado antes deste arquivo).
 ========================================================================== */
 
