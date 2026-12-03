@@ -14,6 +14,7 @@ async function buscarDemandaApi(demandaId) {
     const resposta = await fetch(API_BASE_URL + "/demandas/" + demandaId);
     const dados = await resposta.json();
 
+//Caso propriedade mensagem ou texto padrão
     if (!resposta.ok) {
         throw new Error(dados.mensagem || "Erro na requisição");
     }

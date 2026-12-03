@@ -68,6 +68,7 @@ rota.get("/:id", async (req: Request, res: Response) => {
             JOIN projetos p ON p.id_projeto = d.id_projeto
             LEFT JOIN usuarios r ON r.id_usuario = d.id_responsavel
              WHERE d.id_demanda = :id`,
+//Do JOIN até o WHERE está retornando a demanda com o ":id", projeto e usuário vinculado.
             { id }
         );
 
@@ -89,6 +90,7 @@ rota.get("/:id", async (req: Request, res: Response) => {
             if (usuario.perfil === "Administrador") {
                 podeEditar = true;
             } else if (usuario.perfil === "Lider de Projeto") {
+//Consulta a tabela vinculado para ver se o lider esta vinculado ao projeto da demanda.
                 const vinculo = await conn.execute(
                     `SELECT 1
                        FROM vinculado
