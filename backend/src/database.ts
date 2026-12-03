@@ -36,6 +36,6 @@ export async function closePool() {
     try {
         await oracledb.getPool().close(10);
     } catch {
-        /* pool pode não existir, ignore */
+        /* pool pode não existir*/
     }
 }

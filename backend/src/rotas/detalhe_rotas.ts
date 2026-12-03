@@ -145,6 +145,7 @@ rota.get("/:id/comentarios", async (req: Request, res: Response) => {
              JOIN usuarios u ON u.id_usuario = c.id_usuario
              WHERE c.id_demanda = :id
              ORDER BY c.data_criacao, c.id_comentario`,
+//Do JOIN até ORDER é buscado os comentários da demanda juntamente com o seu autor.
             { id }
         );
 
@@ -230,6 +231,7 @@ rota.get("/:id/historico", async (req: Request, res: Response) => {
              JOIN usuarios u ON u.id_usuario = h.id_usuario
              WHERE h.id_demanda = :id
              ORDER BY h.data_historico DESC, h.id_historico DESC`,
+//Do JOIN até ORDER é buscado os históricos da demanda, além do nome de quem fez a alteração.
             { id }
         );
 
