@@ -25,10 +25,12 @@ if (!segredo || segredo.length < 32) {
 
 const app = express();
 
+// Converte o JSON enviado pelo formulário em req.body.
 app.use(express.json({ limit: "16kb" }));
 
 
 
+// Disponibiliza req.session antes de atender as rotas.
 app.use(session({
     name: "portal.sid",
     secret: segredo,
@@ -44,6 +46,7 @@ app.use(session({
 
 
 
+// Chama autenticacao.ts para registrar login, consulta de sessão e logout.
 montarAutenticacao(app, demonstracao);
 if (demonstracao) {
     app.use(["/demandas", "/responsaveis"], exigirLogin, (_req, res) => {
@@ -72,7 +75,8 @@ app.get(["/estilo.css", "/js/api.js", "/js/login.js", "/js/validacoes.js"], (req
     res.sendFile(req.path, { root: frontend });
 });
 app.get("/cadastro.html", (_req, res) => res.redirect("/login.html"));
-//Não permite o salvamento das telas a seguir de login.
+// Impede o cache das páginas protegidas.
+// Exige sessão para os arquivos servidos depois deste ponto.
 app.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     if (!req.session.usuario) {

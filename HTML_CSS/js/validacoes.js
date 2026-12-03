@@ -30,6 +30,7 @@ function limparErro(campo) {
   campo.removeAttribute('aria-invalid');
 }
 
+// Valida o campo, atualiza o erro na tela e devolve true se passar.
 function validarCampo(campo, funcaoValidadora) {
   const mensagem = funcaoValidadora(campo.value);
   if (mensagem) {
