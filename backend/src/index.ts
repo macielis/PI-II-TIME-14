@@ -13,7 +13,7 @@ import path from "node:path";
 import session from "express-session";
 import { montarAutenticacao, exigirLogin } from "./autenticacao";
 import rotasDetalhes from "./rotas/detalhe_rotas";
-import { rotaResponsaveis, rotaAtribuicao } from "./rotas/responsaveis_rotas"; 
+import { rotaResponsaveis} from "./rotas/responsaveis_rotas"; 
 
 
 //Identifica se quer iniciar como demostração ou não
@@ -53,7 +53,6 @@ if (demonstracao) {
         res.status(503).json({ mensagem: "As demandas precisam do Oracle. O servidor está em modo de demonstração." });
     });
 } else {
-    app.use("/demandas", exigirLogin, rotaAtribuicao);
     app.use("/demandas", exigirLogin, rotasDetalhes);
     app.use("/responsaveis", exigirLogin, rotaResponsaveis);
 }
