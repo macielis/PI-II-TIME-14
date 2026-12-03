@@ -13,7 +13,7 @@ import path from "node:path";
 import session from "express-session";
 import { montarAutenticacao, exigirLogin } from "./autenticacao";
 import rotasDetalhes from "./rotas/detalhe_rotas";
-import { rotaResponsaveis, rotaAtribuicao } from "./rotas/responsaveis_rotas"; 
+import { rotaResponsaveis} from "./rotas/responsaveis_rotas"; 
 
 
 //Identifica se quer iniciar como demostração ou não
@@ -25,10 +25,12 @@ if (!segredo || segredo.length < 32) {
 
 const app = express();
 
+// Converte o JSON enviado pelo formulário em req.body.
 app.use(express.json({ limit: "16kb" }));
 
 
 
+// Disponibiliza req.session antes de atender as rotas.
 app.use(session({
     name: "portal.sid",
     secret: segredo,
@@ -44,13 +46,13 @@ app.use(session({
 
 
 
+// Chama autenticacao.ts para registrar login, consulta de sessão e logout.
 montarAutenticacao(app, demonstracao);
 if (demonstracao) {
     app.use(["/demandas", "/responsaveis"], exigirLogin, (_req, res) => {
         res.status(503).json({ mensagem: "As demandas precisam do Oracle. O servidor está em modo de demonstração." });
     });
 } else {
-    app.use("/demandas", exigirLogin, rotaAtribuicao);
     app.use("/demandas", exigirLogin, rotasDetalhes);
     app.use("/responsaveis", exigirLogin, rotaResponsaveis);
 }
@@ -72,7 +74,8 @@ app.get(["/estilo.css", "/js/api.js", "/js/login.js", "/js/validacoes.js"], (req
     res.sendFile(req.path, { root: frontend });
 });
 app.get("/cadastro.html", (_req, res) => res.redirect("/login.html"));
-//Não permite o salvamento das telas a seguir de login.
+// Impede o cache das páginas protegidas.
+// Exige sessão para os arquivos servidos depois deste ponto.
 app.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     if (!req.session.usuario) {

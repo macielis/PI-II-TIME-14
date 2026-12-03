@@ -19,6 +19,7 @@ function aplicarPerfil(usuario) {
 async function mostrarSessao() {
   const nome = document.getElementById('sessao-nome');
   try {
+    // Consulta GET /sessao, rota definida em autenticacao.ts.
     const resposta = await fetch('/sessao');
     if (resposta.status === 401) {
       window.location.replace('/login.html');
@@ -29,6 +30,7 @@ async function mostrarSessao() {
     nome.textContent = usuario.nome;
     document.getElementById('sessao-perfil').textContent =
       usuario.perfil === 'Lider de Projeto' ? 'Líder de Projeto' : usuario.perfil;
+    // Monta o avatar com as iniciais das duas primeiras partes do nome.
     document.getElementById('sessao-avatar').textContent = usuario.nome
       .trim().split(/\s+/).slice(0, 2).map(parte => parte[0]).join('').toUpperCase();
     aplicarPerfil(usuario);

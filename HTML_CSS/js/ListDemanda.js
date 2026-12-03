@@ -3,18 +3,19 @@
 // DESCRIÇÃO: IMPLEMENTAÇÃO DAS ROTAS PARA A PÁGINA ListDemanda.html
 // ESFORÇO: 14 HORAS
 
-// ------- ESTADO GLOBAL E PAGINACAO -------
+// LISTA COMPLETA VINDA DA API E LISTA RESULTANTE APOS APLICAR OS FILTROS
 let todasDemandas = [];
 let demandasFiltradas = [];
+
+// CONTROLE DE PAGINACAO DA TABELA
 let paginaAtual = 1;
 const ITENS_POR_PAGINA = 10;
 
-// ------- PERFIS E PERMISSOES -------
+// DADOS DO USUARIO AUTENTICADO E PERFIS COM EDICAO IRRESTRITA
 let usuarioLogado = null;
 const PERFIS_QUE_EDITAM = ["Administrador", "Lider de Projeto"];
 
-// ------- FUNCOES AUXILIARES -------
-// Escapa caracteres especiais para evitar injecao de HTML
+// ESCAPA CARACTERES ESPECIAIS PARA EVITAR INJECAO DE HTML (XSS)
 function escaparHtml(texto) {
     if (!texto) return "";
     return String(texto)
@@ -25,7 +26,7 @@ function escaparHtml(texto) {
         .replaceAll("'", "&#39;");
 }
 
-// Converte para minusculas e remove acentos para facilitar buscas e comparacoes.
+// CONVERTE PARA MINUSCULAS E REMOVE ACENTOS PARA BUSCAS E COMPARACOES
 function normalizar(texto) {
     if (!texto) return "";
     return String(texto)
@@ -34,15 +35,15 @@ function normalizar(texto) {
         .replace(/[\u0300-\u036f]/g, "");
 }
 
-// Gera ate duas iniciais a partir do primeiro e ultimo nome.
+// GERA ATE DUAS INICIAIS A PARTIR DO PRIMEIRO E ULTIMO NOME
 function gerarIniciais(nome) {
     if (!nome) return "--";
-    const partes = nome.trim().split(" ");
+    const partes = nome.trim().split(/\s+/);
     if (partes.length === 1) return partes[0].slice(0, 2).toUpperCase();
     return (partes[0][0] + partes[partes.length - 1][0]).toUpperCase();
 }
 
-// Padroniza a exibicao textual da classificacao (tipo) na tabela.
+// FORMATA O ROTULO DE CLASSIFICACAO (TIPO) DA DEMANDA
 function formatarClassificacao(tipo) {
     const mapa = {
         "tarefa": "Tarefa",
@@ -53,7 +54,7 @@ function formatarClassificacao(tipo) {
     return mapa[normalizar(tipo)] || tipo || "Não informada";
 }
 
-// Padroniza a exibicao textual da prioridade na tabela.
+// FORMATA O ROTULO DE PRIORIDADE DA DEMANDA
 function formatarPrioridade(prioridade) {
     const mapa = {
         "critica": "Crítica",
@@ -64,29 +65,26 @@ function formatarPrioridade(prioridade) {
     return mapa[normalizar(prioridade)] || prioridade || "";
 }
 
-// Padroniza a exibicao textual do status na tabela.
+// FORMATA O ROTULO DE STATUS DA DEMANDA
 function formatarStatus(status) {
     const mapa = {
-        "pendente": "Pendente",
         "aberta": "Aberta",
         "em andamento": "Em andamento",
         "em revisao": "Em revisão",
         "concluida": "Concluída",
-        "atrasada": "Atrasada",
         "cancelada": "Cancelada"
     };
     return mapa[normalizar(status)] || status || "";
 }
 
-// ------- REGRAS DE PERMISSAO E STATUS -------
-// Verifica se o usuario logado e o responsavel pela demanda.
+// VERIFICA SE O USUARIO LOGADO E O RESPONSAVEL PELA DEMANDA
 function ehResponsavel(demanda) {
     if (!usuarioLogado) return false;
     if (demanda.responsavelId) return Number(demanda.responsavelId) === usuarioLogado.id;
     return normalizar(demanda.responsavel) === normalizar(usuarioLogado.nome);
 }
 
-// Define se o botao Editar aparece conforme perfil, responsabilidade e status.
+// DEFINE SE O BOTAO EDITAR APARECE DE ACORDO COM PERFIL, RESPONSABILIDADE E STATUS
 function podeEditarDemanda(demanda) {
     if (!usuarioLogado) return false;
     if (PERFIS_QUE_EDITAM.includes(usuarioLogado.perfil)) return true;
@@ -97,16 +95,16 @@ function podeEditarDemanda(demanda) {
     return ehResponsavel(demanda) && podeAvancar;
 }
 
-// Retorna a classe CSS correspondente a prioridade.
+// RETORNA A CLASSE CSS DA PRIORIDADE
 function obterClassePrioridade(prioridade) {
     const p = normalizar(prioridade);
-    if (p.includes("critica") || p.includes("crítica")) return "prioridade-critica";
+    if (p.includes("critica")) return "prioridade-critica";
     if (p.includes("alta")) return "prioridade-alta";
-    if (p.includes("media") || p.includes("média")) return "prioridade-media";
+    if (p.includes("media")) return "prioridade-media";
     return "prioridade-baixa";
 }
 
-// Retorna a classe CSS correspondente a classificacao (tipo).
+// RETORNA A CLASSE CSS DA CLASSIFICACAO (TIPO)
 function obterClasseClassificacao(tipo) {
     const t = normalizar(tipo);
     if (t.includes("defeito")) return "classificacao-defeito";
@@ -116,17 +114,16 @@ function obterClasseClassificacao(tipo) {
     return "classificacao-padrao";
 }
 
-// Retorna a classe CSS de badge correspondente ao status.
+// RETORNA A CLASSE CSS DO BADGE DE STATUS
 function obterClasseStatus(status) {
     const s = normalizar(status);
-    if (s.includes("andamento")) return "badge-andamento";
-    if (s.includes("revisao")) return "badge-andamento";
+    if (s.includes("andamento") || s.includes("revisao")) return "badge-andamento";
     if (s.includes("concluida")) return "badge-concluida";
     if (s.includes("cancelada")) return "badge-atrasada";
     return "badge-pendente";
 }
 
-// Verifica se o prazo ja passou para demandas ainda nao concluidas ou canceladas.
+// VERIFICA SE O PRAZO JA VENCEU PARA DEMANDAS AINDA ATIVAS
 function verificarSeEstaAtrasada(demanda) {
     if (!demanda.prazoFinalizar) return false;
 
@@ -139,39 +136,28 @@ function verificarSeEstaAtrasada(demanda) {
     return prazo < hoje && naoFinalizada;
 }
 
-// ------- RESUMO E AUTOCOMPLETE -------
-// Atualiza os contadores exibidos nos cards do topo.
+// ATUALIZA OS CONTADORES DOS CARDS DO TOPO DA PAGINA
 function atualizarCards(demandas) {
     document.getElementById("card-total").textContent = demandas.length;
     document.getElementById("card-andamento").textContent =
         demandas.filter(d => normalizar(d.status).includes("andamento")).length;
     document.getElementById("card-concluidas").textContent =
-        demandas.filter(d => {
-            const s = normalizar(d.status);
-            return s.includes("concluida") || s.includes("concluída");
-        }).length;
+        demandas.filter(d => normalizar(d.status).includes("concluida")).length;
     document.getElementById("card-atrasadas").textContent =
         demandas.filter(d => verificarSeEstaAtrasada(d)).length;
 }
 
-// Preenche o datalist com nomes unicos de responsaveis para autocompletar.
+// PREENCHE O DATALIST COM NOMES UNICOS DE RESPONSAVEIS
 function configurarAutocompleteResponsavel(demandas) {
     const inputResponsavel = document.getElementById("input-responsavel");
     const datalist = document.getElementById("lista-responsaveis");
     if (!inputResponsavel || !datalist) return;
 
-    const nomes = [];
-    for (const d of demandas) {
-        if (d.responsavel && !nomes.includes(d.responsavel)) {
-            nomes.push(d.responsavel);
-        }
-    }
-
+    const nomes = [...new Set(demandas.map(d => d.responsavel).filter(Boolean))];
     datalist.innerHTML = nomes.map(nome => `<option value="${escaparHtml(nome)}">`).join("");
 }
 
-// ------- PAGINACAO -------
-// Altera a pagina atual dentro dos limites validos e re renderiza a tabela.
+// MUDA A PAGINA ATUAL DENTRO DOS LIMITES VALIDOS E ATUALIZA A TABELA
 function irParaPagina(novaPagina) {
     const totalPaginas = Math.max(1, Math.ceil(demandasFiltradas.length / ITENS_POR_PAGINA));
     if (novaPagina < 1 || novaPagina > totalPaginas) return;
@@ -179,7 +165,7 @@ function irParaPagina(novaPagina) {
     renderizarTabela();
 }
 
-// Gera os botoes numericos da janela de paginacao e o botao de proxima pagina.
+// MONTA OS BOTOES NUMERICOS E O AVANCO DE PAGINACAO
 function renderizarBotoesPaginacao() {
     const container = document.getElementById("paginacao-botoes");
     if (!container) return;
@@ -190,8 +176,7 @@ function renderizarBotoesPaginacao() {
 
     const totalPaginas = Math.max(1, Math.ceil(total / ITENS_POR_PAGINA));
     let inicio = Math.max(1, paginaAtual - 1);
-    let fim = Math.min(totalPaginas, inicio + 2);
-
+    const fim = Math.min(totalPaginas, inicio + 2);
     if (fim - inicio < 2) {
         inicio = Math.max(1, fim - 2);
     }
@@ -213,16 +198,13 @@ function renderizarBotoesPaginacao() {
     container.appendChild(btnProximo);
 }
 
-// ------- TABELA -------
-// Renderiza as linhas da pagina atual, o contador de itens e a paginacao.
+// RENDERIZA AS LINHAS DA PAGINA ATUAL, CONTADOR E PAGINACAO
 function renderizarTabela() {
     const tbody = document.getElementById("tabela-demandas");
     const textoPaginacao = document.getElementById("texto-paginacao");
     if (!tbody) return;
 
-    tbody.innerHTML = "";
     const total = demandasFiltradas.length;
-
     if (total === 0) {
         tbody.innerHTML = `<tr><td colspan="8" style="text-align:center;">Nenhuma demanda encontrada.</td></tr>`;
         if (textoPaginacao) textoPaginacao.textContent = `Exibindo 0 de ${todasDemandas.length} demandas`;
@@ -231,16 +213,16 @@ function renderizarTabela() {
     }
 
     const inicio = (paginaAtual - 1) * ITENS_POR_PAGINA;
-    const fim = inicio + ITENS_POR_PAGINA;
-    const itensPagina = demandasFiltradas.slice(inicio, fim);
+    const itensPagina = demandasFiltradas.slice(inicio, inicio + ITENS_POR_PAGINA);
 
     if (textoPaginacao) {
         textoPaginacao.textContent = `Exibindo ${itensPagina.length} de ${total} demandas`;
     }
 
-    for (const d of itensPagina) {
+    tbody.innerHTML = itensPagina.map(d => {
         const idFormatado = "#" + String(d.id).padStart(4, "0");
-        const classificacaoTexto = formatarClassificacao(d.tipo ?? d.classificacao);
+        const tipoBruto = d.tipo ?? d.classificacao;
+        const classificacaoTexto = formatarClassificacao(tipoBruto);
         const responsavelNome = d.responsavel || "Não atribuído";
         const prazo = d.prazoFinalizar
             ? new Date(d.prazoFinalizar).toLocaleDateString("pt-BR")
@@ -249,14 +231,14 @@ function renderizarTabela() {
             ? `<a href="cadastro-edicao-demanda.html?id=${encodeURIComponent(d.id)}" class="btn btn-primario btn-pequeno">Editar</a>`
             : "";
 
-        tbody.innerHTML += `
+        return `
             <tr>
                 <td>${idFormatado}</td>
                 <td>
                     <strong>${escaparHtml(d.titulo)}</strong><br>
                     <small>${escaparHtml(d.projeto)}</small>
                 </td>
-                <td><span class="classificacao ${obterClasseClassificacao(d.tipo ?? d.classificacao)}">${escaparHtml(classificacaoTexto)}</span></td>
+                <td><span class="classificacao ${obterClasseClassificacao(tipoBruto)}">${escaparHtml(classificacaoTexto)}</span></td>
                 <td>
                     <div class="responsavel">
                         <div class="avatar">${escaparHtml(gerarIniciais(d.responsavel))}</div>
@@ -274,13 +256,12 @@ function renderizarTabela() {
                 </td>
             </tr>
         `;
-    }
+    }).join("");
 
     renderizarBotoesPaginacao();
 }
 
-// ------- FILTROS -------
-// Filtra todasDemandas com base nos campos de busca, classificacao, responsavel, status e prioridade.
+// FILTRA AS DEMANDAS PELOS CAMPOS DO FORMULARIO E VOLTA PARA A PAGINA 1
 function aplicarFiltros(event) {
     if (event) event.preventDefault();
 
@@ -302,12 +283,7 @@ function aplicarFiltros(event) {
         const bateBusca = !busca || titulo.includes(busca) || projeto.includes(busca) || idFormatado.includes(busca);
         const bateClassificacao = !classificacaoFiltro || classificacaoFiltro.includes("todas") || tipoItem.includes(classificacaoFiltro);
         const bateResponsavel = !responsavel || resp.includes(responsavel);
-
-        let bateStatus = true;
-        if (statusFiltro && !statusFiltro.includes("todos")) {
-            bateStatus = statusItem.includes(statusFiltro);
-        }
-
+        const bateStatus = !statusFiltro || statusFiltro.includes("todos") || statusItem.includes(statusFiltro);
         const batePrioridade = !prioridadeFiltro || prioridadeFiltro.includes("todas") || prioItem.includes(prioridadeFiltro);
 
         return bateBusca && bateClassificacao && bateResponsavel && bateStatus && batePrioridade;
@@ -317,9 +293,7 @@ function aplicarFiltros(event) {
     renderizarTabela();
 }
 
-
-// ------- CARREGAMENTO E EVENTOS -------
-// Confirma a sessao do usuario, busca /demandas na API e inicializa a tela.
+// VALIDA A SESSAO, BUSCA AS DEMANDAS NA API E INICIALIZA A TELA
 async function carregarDemandas() {
     const tbody = document.getElementById("tabela-demandas");
 
@@ -350,37 +324,15 @@ async function carregarDemandas() {
     }
 }
 
-// Registra os listeners de filtragem automatica e limpeza apos o DOM carregar.
+// INICIALIZA O CARREGAMENTO E OS EVENTOS DE FILTRO QUANDO O DOM ESTIVER PRONTO
 document.addEventListener("DOMContentLoaded", () => {
     carregarDemandas();
 
-    const form = document.getElementById("form-filtros");
-    const inputBusca = document.getElementById("input-busca");
-    const selectClassificacao = document.getElementById("classificacao");
-    const inputResponsavel = document.getElementById("input-responsavel");
-    const selectStatus = document.getElementById("status");
-    const selectPrioridade = document.getElementById("prioridade");
-
-    if (form) {
-        form.addEventListener("submit", event => {
-            event.preventDefault();
-            aplicarFiltros(event);
-        });
-    }
-    if (inputBusca) {
-        inputBusca.addEventListener("input", () => aplicarFiltros());
-    }
-    if (selectClassificacao) {
-        selectClassificacao.addEventListener("change", () => aplicarFiltros());
-    }
-    if (inputResponsavel) {
-        inputResponsavel.addEventListener("input", () => aplicarFiltros());
-        inputResponsavel.addEventListener("change", () => aplicarFiltros());
-    }
-    if (selectStatus) {
-        selectStatus.addEventListener("change", () => aplicarFiltros());
-    }
-    if (selectPrioridade) {
-        selectPrioridade.addEventListener("change", () => aplicarFiltros());
-    }
+    document.getElementById("form-filtros")?.addEventListener("submit", aplicarFiltros);
+    document.getElementById("input-busca")?.addEventListener("input", () => aplicarFiltros());
+    document.getElementById("classificacao")?.addEventListener("change", () => aplicarFiltros());
+    document.getElementById("input-responsavel")?.addEventListener("input", () => aplicarFiltros());
+    document.getElementById("input-responsavel")?.addEventListener("change", () => aplicarFiltros());
+    document.getElementById("status")?.addEventListener("change", () => aplicarFiltros());
+    document.getElementById("prioridade")?.addEventListener("change", () => aplicarFiltros());
 });

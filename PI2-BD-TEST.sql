@@ -75,7 +75,7 @@ CREATE TABLE vinculado (
     CONSTRAINT FK_vinculado_projeto FOREIGN KEY (id_projeto) REFERENCES projetos(id_projeto)
 );
 
--- Contas de teste dos tres perfis.
+-- Contas de teste dos três perfis. A coluna senha recebe o hash bcrypt.
 
 INSERT INTO usuarios (nome, email, perfil, senha)
 VALUES ('Rafael Menezes', 'admin@exemplo.com', 'Administrador', '$2b$12$Srp3yHvbfdLxbWj1A0akvOoc6ku.VQvdmds.sYn3gPbUYisyvCm.S');
