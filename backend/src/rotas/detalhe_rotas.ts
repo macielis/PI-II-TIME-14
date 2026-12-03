@@ -12,7 +12,7 @@ import {Request, Response, Router } from "express";
 
 const rota = Router();
 
-// Rota 0: Lista todas as demandas cadastradas
+// Rota 0: Lista todas as demandas cadastradas. Atribuição: Ramiro Alexander Sempertegui Rodas
 rota.get("/", async (req, res) => {
     let conn;
     try {
@@ -24,6 +24,7 @@ rota.get("/", async (req, res) => {
                     r.nome AS "responsavel",
                     r.id_usuario AS "responsavelId",
                     d.prioridade AS "prioridade",
+                    d.tipo AS "tipo",
                     d.status AS "status",
                     TO_CHAR(d.data_criacao, 'YYYY-MM-DD') AS "dataCriacao",
                     d.prazo_finalizar AS "prazoFinalizar"
@@ -243,4 +244,3 @@ rota.get("/:id/historico", async (req: Request, res: Response) => {
 });
 
 export default rota;
-

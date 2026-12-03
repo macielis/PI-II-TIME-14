@@ -12,7 +12,9 @@ import { randomBytes } from "node:crypto";
 import path from "node:path";
 import session from "express-session";
 import { montarAutenticacao, exigirLogin } from "./autenticacao";
-import rotasDetalhes from "./rotas/detalhe_rotas"; 
+import rotasDetalhes from "./rotas/detalhe_rotas";
+import { rotaResponsaveis, rotaAtribuicao } from "./rotas/responsaveis_rotas"; 
+
 
 //Identifica se quer iniciar como demostração ou não
 const demonstracao = process.argv.includes("--demo");
@@ -44,11 +46,13 @@ app.use(session({
 
 montarAutenticacao(app, demonstracao);
 if (demonstracao) {
-    app.use("/demandas", exigirLogin, (_req, res) => {
+    app.use(["/demandas", "/responsaveis"], exigirLogin, (_req, res) => {
         res.status(503).json({ mensagem: "As demandas precisam do Oracle. O servidor está em modo de demonstração." });
     });
 } else {
+    app.use("/demandas", exigirLogin, rotaAtribuicao);
     app.use("/demandas", exigirLogin, rotasDetalhes);
+    app.use("/responsaveis", exigirLogin, rotaResponsaveis);
 }
 
 const frontend = path.resolve(__dirname, "../../HTML_CSS");
@@ -73,6 +77,15 @@ app.use((req, res, next) => {
     res.setHeader("Cache-Control", "no-store");
     if (!req.session.usuario) {
         res.redirect("/login.html");
+        return;
+    }
+    next();
+});
+
+// Membro da Equipe não acessa a página de responsáveis.
+app.get("/responsaveis.html", (req, res, next) => {
+    if (req.session.usuario?.perfil === "Membro da Equipe") {
+        res.redirect("/ListDemanda.html");
         return;
     }
     next();

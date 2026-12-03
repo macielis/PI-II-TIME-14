@@ -7,6 +7,7 @@
 
 <!DOCTYPE html>
 <html lang="pt-BR">
+<!-- ------- CONFIGURACAO DO CABECALHO, FONTES, ESTILO E SCRIPTS DE SESSAO E RESPONSAVEIS ------- -->
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -16,9 +17,11 @@
 <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="estilo.css">
 <script src="js/sessao.js" defer></script>
+<script src="js/responsaveis.js" defer></script>
 </head>
 <body class="pagina-lista">
 <div class="dashboard">
+  <!-- ------- MENU LATERAL, NAVEGACAO, DADOS DO USUARIO E LOGOUT ------- -->
   <aside class="menulateral">
     <div class="logo">
       <div class="marca">PI</div>
@@ -43,142 +46,31 @@
         <span id="sessao-perfil"></span>
       </div>
     </div>
+    <form class="form-sair" action="/logout" method="post">
+        <button class="botaosecundario" type="submit">Sair</button>
+    </form>
   </aside>
 
   <div class="area-pagina">
 
     <main>
+      <!-- ------- CABECALHO DA PAGINA DE RESPONSAVEIS ------- -->
       <div class="cabecalho-pagina">
         <div>
           <h1>Responsáveis</h1>
-          <p>Gerencie os usuários cadastrados e seus níveis de acesso no sistema.</p>
-        </div>
-        <div class="acoes-topo">
-          <button class="btn btn-primario">+ Novo Responsável</button>
+          <p id="descricao-pagina">Usuários cadastrados e seus níveis de acesso no sistema.</p>
         </div>
       </div>
 
-      <!-- Seção: Administradores -->
-      <section class="bloco-tabela" style="margin-bottom: 24px;">
-        <div class="cabecalho-bloco">
-          <h2>Administradores (1)</h2>
-        </div>
-
-        <div class="tabela-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Usuário</th>
-                <th>Cargo / Função</th>
-                <th>Demandas Ativas</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="id-demanda">#U01</td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">RA</div>
-                    <div class="titulo-demanda">
-                      Ramiro Alexander
-                      <span>ramiro.alexander@projeto.com</span>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-media">Administrador</span></td>
-                <td>3 demandas</td>
-                <td><span class="badge badge-concluida">Ativo</span></td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-      </section>
-
-      <!-- Seção: Desenvolvedores -->
-      <section class="bloco-tabela">
-        <div class="cabecalho-bloco">
-          <h2>Desenvolvedores (2)</h2>
-        </div>
-
-        <div class="tabela-scroll">
-          <table>
-            <thead>
-              <tr>
-                <th>ID</th>
-                <th>Usuário</th>
-                <th>Cargo / Função</th>
-                <th>Demandas Ativas</th>
-                <th>Status</th>
-                <th>Ações</th>
-              </tr>
-            </thead>
-            <tbody>
-              <tr>
-                <td class="id-demanda">#U02</td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">GL</div>
-                    <div class="titulo-demanda">
-                      Gabriel Lara
-                      <span>gabriel.lara@projeto.com</span>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-baixa">Desenvolvedor</span></td>
-                <td>1 demanda</td>
-                <td><span class="badge badge-concluida">Ativo</span></td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-              <tr>
-                <td class="id-demanda">#U03</td>
-                <td>
-                  <div class="responsavel">
-                    <div class="avatar">GH</div>
-                    <div class="titulo-demanda">
-                      Gabriel Hernandes
-                      <span>gabriel.hernandes@projeto.com</span>
-                    </div>
-                  </div>
-                </td>
-                <td><span class="prioridade prioridade-baixa">Desenvolvedor</span></td>
-                <td>1 demanda</td>
-                <td><span class="badge badge-concluida">Ativo</span></td>
-                <td>
-                  <div class="acoes-tabela">
-                    <button class="btn btn-secundario btn-pequeno">Ver</button>
-                    <button class="btn btn-primario btn-pequeno">Editar</button>
-                  </div>
-                </td>
-              </tr>
-            </tbody>
-          </table>
-        </div>
-
-        <div class="rodape-tabela">
-          <span>Exibindo 3 de 3 responsáveis</span>
-          <div class="paginacao">
-            <button class="ativo">1</button>
-          </div>
-        </div>
-      </section>
+      <!-- ------- CONTAINER DINAMICO DOS GRUPOS DE RESPONSAVEIS ------- -->
+      <div id="grupos-responsaveis">
+        <p id="mensagem-responsaveis" role="status">Carregando responsáveis...</p>
+      </div>
     </main>
   </div>
 </div>
 
+<!-- ------- SCRIPT DE VALIDACOES GERAIS ------- -->
 <script src="js/validacoes.js"></script>
 </body>
 </html>

@@ -51,7 +51,7 @@
             <nav class="menu">
                 <a href="dashboard.html" class="itemmenu">Dashboard</a>
                 <a href="ListDemanda.html" class="itemmenu">Demandas</a>
-                <a href="responsaveis.html" class="itemmenu">Responsáveis</a>
+                <a href="responsaveis.html" class="itemmenu" data-perfis="Administrador,Lider de Projeto" hidden>Responsáveis</a>
             </nav>
 
             <div class="usuario">
@@ -62,6 +62,9 @@
                     <span id="sessao-perfil"></span>
                 </div>
             </div>
+            <form class="form-sair" action="/logout" method="post">
+                <button class="botaosecundario" type="submit">Sair</button>
+            </form>
         </aside>
 
         <div class="area-pagina">
